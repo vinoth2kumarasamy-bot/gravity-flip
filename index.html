@@ -25,6 +25,7 @@ p{margin:0;font-size:min(3.6vw,4.2vh,16px);color:#f3d9c8}
 .btn.alt:active{transform:scale(.96)}
 .btn.sm{font-size:min(3.6vw,4.2vh,15px);padding:6px 16px}
 .btn:disabled{opacity:.35}
+.sl{min-width:92px;text-align:right;font-weight:900;color:#aef}#sVo{width:min(46vw,220px);accent-color:#7dffd2}#sNote{margin:2px 0;font-size:min(3.2vw,3.8vh,13px)}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:min(76vw,520px)}
 .grid.g4{grid-template-columns:repeat(4,1fr);width:min(88vw,520px)}
 .cell{border:2px solid rgba(125,255,210,.45);border-radius:12px;background:rgba(60,20,34,.75);color:#fff;font:900 min(5vw,6vh,22px) "Trebuchet MS",Verdana,sans-serif;padding:5px 2px;cursor:pointer;box-shadow:inset 0 0 12px rgba(255,120,60,.14)}
@@ -63,12 +64,18 @@ p{margin:0;font-size:min(3.6vw,4.2vh,16px);color:#f3d9c8}
   <div id="ast"></div><h1>GRAVITY FLIP</h1><p class="sub">ESCAPE PLANET ZYRA</p>
   <p>Flip gravity, grab 3 energy cores per level and charge the rescue beacon.</p>
   <button class="btn" id="play">Play</button>
-  <div class="row"><button class="btn alt sm" id="goL">Levels</button><button class="btn alt sm" id="goD">📅 Daily<span id="dbadge"></span></button><button class="btn alt sm" id="goS">Suits</button><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button></div>
+  <div class="row"><button class="btn alt sm" id="goL">Levels</button><button class="btn alt sm" id="goD">📅 Daily<span id="dbadge"></span></button><button class="btn alt sm" id="goS">Suits</button><button class="btn alt sm" id="goG">⚙ Settings</button><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button></div>
   <div id="beacon"><i id="bci"></i></div><p id="tot"></p>
 </div>
 <div id="lvls" class="scr"><h2 id="lh"></h2><div class="row"><button class="btn alt sm" id="lp">◀</button><div class="grid" id="lg"></div><button class="btn alt sm" id="ln">▶</button></div><button class="btn alt sm back">Back</button></div>
 <div id="skins" class="scr"><h2>Astronaut suits</h2><div class="grid g4" id="sg"></div><p id="sk"></p><button class="btn alt sm back">Back</button></div>
-<div id="pause" class="scr"><h2>Paused</h2><div class="row"><button class="btn" id="res">Resume</button><button class="btn alt" id="rst">Restart</button></div><div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="pm">Levels</button></div></div>
+<div id="setg" class="scr"><h2>Settings</h2>
+<div class="row"><span class="sl">Difficulty</span><button class="btn alt sm" id="sDf"></button></div>
+<div class="row"><span class="sl">Controls</span><button class="btn alt sm" id="sHd"></button></div>
+<div class="row"><span class="sl">Volume</span><input type="range" id="sVo" min="0" max="100" aria-label="Volume"></div>
+<div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="sHp"></button></div>
+<p id="sNote" class="sub"></p><button class="btn alt sm" id="sBk">Back</button></div>
+<div id="pause" class="scr"><h2>Paused</h2><div class="row"><button class="btn" id="res">Resume</button><button class="btn alt" id="rst">Restart</button></div><div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="pm">Levels</button><button class="btn alt sm" id="pg">⚙</button></div></div>
 <div id="over" class="scr"><h2>Crashed!</h2><p id="osc"></p><div class="row"><button class="btn" id="retry">Try again</button><button class="btn alt" id="cp" style="display:none">From checkpoint</button><button class="btn alt" id="m1">Levels</button></div></div>
 <div id="win" class="scr"><h2 id="wt">Beacon charged!</h2><div class="big" id="wst"></div><p id="wtm"></p><p id="wsc"></p><p id="wsk"></p><div class="row"><button class="btn" id="next">Next level</button><button class="btn alt" id="again">Replay</button><button class="btn alt" id="m2">Levels</button></div></div>
 <div id="daily" class="scr"><h2>📅 Daily Challenge</h2><p id="dd1"></p><p id="dd2"></p><p id="dd3" class="sub"></p><p id="dd4"></p><p id="dd5"></p><div class="row"><button class="btn" id="dplay">Play today</button><button class="btn alt" id="dshare">Share</button></div><button class="btn alt sm back">Back</button></div>
@@ -83,10 +90,16 @@ function $(i){return document.getElementById(i)}
 function all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 
 /* ---- saved data ---- */
-var D={u:1,s:[],b:[],sk:0,snd:1,mus:1,dc:{b:0,s:0,l:"",h:{},w:0}};
-try{var sv=JSON.parse(localStorage.getItem("gflip2"));if(sv)for(var k0 in sv)D[k0]=sv[k0]}catch(e){}
+var D={v:2,u:1,s:[],b:[],sk:0,snd:1,mus:1,vol:.8,hap:1,hand:0,diff:1,dc:{b:0,s:0,l:"",h:{},w:0}};
+function readSave(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&typeof o==="object"?o:null}catch(e){return null}}
+var sv=readSave("gflip2")||readSave("gflip2_bak");
+if(sv)for(var k0 in sv)D[k0]=sv[k0];
+/* safe recovery: force every value back into a valid range */
+D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
+D.sk=Math.max(0,+D.sk||0);D.vol=Math.max(0,Math.min(1,isNaN(+D.vol)?.8:+D.vol));D.hap=D.hap?1:0;D.hand=[0,1,2].indexOf(+D.hand)<0?0:+D.hand;D.diff=[0,1,2].indexOf(+D.diff)<0?1:+D.diff;
 D.dc=D.dc||{};D.dc.h=D.dc.h||{};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=D.dc.l||"";D.dc.w=D.dc.w||0;
-function save(){try{localStorage.setItem("gflip2",JSON.stringify(D))}catch(e){}}
+function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}}
+function buzz(n){if(D.hap&&!SIM&&navigator.vibrate){try{navigator.vibrate(n)}catch(e){}}}
 function total(){var t=0;for(var i=0;i<NL;i++)t+=D.s[i]||0;return t}
 // name, suit colour, dark accent, cores needed, trail colour, visor colour
 var SK=[["Red Rover","#ff4a3d","#a8121f",0,"#ff8a3d","#ffd77a"],["Ember","#ff7a2e","#a8420a",8,"#ffb347","#fff0b0"],["Crimson","#c4152b","#5a0a14",20,"#ff4a5a","#ffcf70"],["Magma","#ff3b2e","#ffd34d",38,"#ffd34d","#ffffff"],["Rose","#ff8fb0","#b01850",58,"#ff6fa0","#ffe0f0"],["Lava","#2a0f14","#ff3b2e",80,"#ff3b2e","#ff9a5a"],["Chrome","#dfe3ee","#e0202e",105,"#ff4a5a","#ffd77a"],["Royal","#ffd34d","#c8101e",130,"#ffd34d","#ffffff"]];
@@ -160,7 +173,7 @@ var SP,BL,LS,GP,PL,ST,FG,BP,SW,RT,CM,ZG,DK,PI,LK,PN,HG,PU,BG,CPX=0,DD=20,fgd=[],
 function build(i){
   var di=i>=NL?DD:i;LK=[];PN=[];HG={f:[],c:[]};PU=[];BG=[];CPX=0;
   SP=[];BL=[];LS=[];GP={f:[],c:[]};PL=[];ST=[];FG=[];BP=[];SW=[];RT=[];CM=[];ZG=[];DK=[];PI=[];
-  SPD=230+di*3.6;
+  SPD=(230+di*3.6)*[.9,1,1.07][D.diff];
   var q=LV[i].split(" "),cur=480,cand=[],k,pi,pts;
   function tok(c,k,x){
     var mk="",tn=0,ch,t,n,n2,sx=x+260,sy=98;
@@ -211,7 +224,7 @@ function build(i){
 /* ---- sound ---- */
 var AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
-function tone(f,d,ty,v,t0,f2){var a=ac();if(!a)return;var t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function tone(f,d,ty,v,t0,f2){v=v*D.vol;var a=ac();if(!a)return;var t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function sfx(k){if(!D.snd||SIM)return;
   if(k==="flip")tone(320,.12,"square",.06,0,720);
   else if(k==="star"){tone(880,.1,"triangle",.12,0);tone(1320,.18,"triangle",.12,.08)}
@@ -251,7 +264,7 @@ function lWarn(l){return (T+l.ph)%2.2>1.8}
 function cmX(c){return c.m-190*(T-c.m/SPD)}
 function burst(x,y,n,cols,sp){if(SIM)return;for(var k=0;k<n;k++){var a=Math.random()*6.283,v=(.3+Math.random())*sp;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.6+Math.random()*.6,m:1.2,c:cols[k%cols.length],r:2+Math.random()*3})}}
 var toastT=0,toastS="";function toast(t){toastS=t;toastT=1.6}
-function show(id){["menu","lvls","skins","pause","over","win","daily"].forEach(function(n){$(n).classList.toggle("on",n===id)});$("hud").classList.toggle("on",id===null);$("pb").classList.toggle("on",id===null)}
+function show(id){["menu","lvls","skins","pause","over","win","daily","setg"].forEach(function(n){$(n).classList.toggle("on",n===id)});$("hud").classList.toggle("on",id===null);$("pb").classList.toggle("on",id===null)}
 function cnt(){return got.filter(Boolean).length}
 function score(){return Math.min(Math.floor(p.x/20),Math.floor(END/20))+cnt()*100+bgc()*50+(won?200:0)}
 var hs="",hp=-1;
@@ -277,12 +290,12 @@ function dailyRec(sc,w){var k=dInfo().key,c=D.dc;if(sc>(c.h[k]||0))c.h[k]=sc;if(
   if(w&&c.l!==k){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+"-"+(y.getMonth()<9?"0":"")+(y.getMonth()+1)+"-"+(y.getDate()<10?"0":"")+y.getDate();c.s=(c.l===yk)?c.s+1:1;c.l=k;c.w++}
   var ks=Object.keys(c.h).sort();while(ks.length>30){delete c.h[ks.shift()]}save()}
 function flipCore(){p.g=-p.g;p.on=false;p.vy=p.g*(inZG(p.x)?300:170)}
-function flip(){if(state!=="play")return;if(inLK(p.x)){sfx("deny");return}flipCore();burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip")}
+function flip(){if(state!=="play")return;if(inLK(p.x)){sfx("deny");return}flipCore();burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip");buzz(12)}
 function rating(n){return n===3?"PERFECT":n===2?"GREAT":n===1?"GOOD":"CLEARED"}
-function die(){if(state!=="play")return;state="dead";if(SIM)return;sfx("die");shake=1;flash=.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
+function die(){if(state!=="play")return;state="dead";if(SIM)return;sfx("die");buzz([60,40,90]);shake=1;flash=.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
   var s=score();if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);
   setTimeout(function(){if(state==="dead"){var best=lv<NL?(D.b[lv]||0):dBest();$("osc").textContent="Score "+s+"  •  Cores "+cnt()+"/3  •  Gems "+bgc()+"/"+BG.length+"  •  Best "+best;$("cp").style.display=cps?"":"none";show("over")}},800)}
-function win(){if(state!=="play")return;state="win";if(SIM)return;won=true;flash=.35;sfx("win");var tm=T;
+function win(){if(state!=="play")return;state="win";if(SIM)return;won=true;flash=.35;sfx("win");buzz([30,30,30]);var tm=T;
   burst(END,200,70,["#7dffd2","#ffd34d","#ff8a3d","#ffffff"],360);burst(END,200,50,["#ff8ae8","#7df0ff","#ffffff"],520);
   var before=total(),s=score(),n=cnt(),nw=[],isd=lv>=NL;
   if(!isd){if(n>(D.s[lv]||0))D.s[lv]=n;if(s>(D.b[lv]||0))D.b[lv]=s;D.u=Math.max(D.u,Math.min(NL,lv+2));save();nw=SK.filter(function(k){return k[3]>before&&k[3]<=total()})}else dailyRec(s,true);
@@ -741,14 +754,25 @@ function draw(){
 }
 
 /* ---- input & loop ---- */
-cv.addEventListener("pointerdown",function(e){e.preventDefault();flip()});
+cv.addEventListener("pointerdown",function(e){e.preventDefault();if(D.hand){var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(D.hand===1&&x<.4)return;if(D.hand===2&&x>.6)return}flip()});
 window.addEventListener("keydown",function(e){if(e.code==="Space"||e.code==="ArrowUp"||e.code==="ArrowDown"){e.preventDefault();if(!e.repeat)flip()}else if(e.code==="Escape"||e.code==="KeyP"){state==="play"?doPause():resume()}});
-document.addEventListener("visibilitychange",function(){if(document.hidden)doPause()});
+document.addEventListener("visibilitychange",function(){if(document.hidden)doPause()});window.addEventListener("pagehide",doPause);window.addEventListener("blur",doPause);
 $("play").addEventListener("click",function(){sfx("click");startLv(Math.min(D.u,NL)-1)});
 $("goL").addEventListener("click",function(){sfx("click");page=wOf(Math.min(D.u,NL)-1);mkLv();show("lvls")});
 $("goS").addEventListener("click",function(){sfx("click");mkSk();show("skins")});
 $("lp").addEventListener("click",function(){if(page>0){page--;mkLv();sfx("click")}});
 $("ln").addEventListener("click",function(){if(page<9){page++;mkLv();sfx("click")}});
+var setFrom="menu";
+var DF=["Easy","Normal","Hard"],HD=["Tap anywhere","Right side only","Left side only"],DN=["Slower game speed. Good for learning.","Standard speed. All levels were bot-tested here.","Faster game speed. Extra challenge."];
+function setUI(){$("sDf").textContent=DF[D.diff];$("sHd").textContent=HD[D.hand];$("sVo").value=Math.round(D.vol*100);$("sHp").textContent="📳 Vibration "+(D.hap?"on":"off");$("sNote").textContent=DN[D.diff]}
+function openSet(from){setFrom=from;state=from==="pause"?"pause":"menu";setUI();tog();show("setg")}
+$("goG").addEventListener("click",function(){sfx("click");openSet("menu")});
+$("pg").addEventListener("click",function(){sfx("click");openSet("pause")});
+$("sBk").addEventListener("click",function(){sfx("click");if(setFrom==="pause")show("pause");else menu()});
+$("sDf").addEventListener("click",function(){D.diff=(D.diff+1)%3;save();setUI();sfx("click")});
+$("sHd").addEventListener("click",function(){D.hand=(D.hand+1)%3;save();setUI();sfx("click")});
+$("sHp").addEventListener("click",function(){D.hap=D.hap?0:1;save();setUI();buzz(40)});
+$("sVo").addEventListener("input",function(){D.vol=this.value/100;save();sfx("star")});
 all(".back").forEach(function(b){b.addEventListener("click",function(){sfx("click");menu()})});
 $("pz").addEventListener("click",doPause);
 $("res").addEventListener("click",resume);
