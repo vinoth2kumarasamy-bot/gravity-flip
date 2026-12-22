@@ -69,7 +69,7 @@ p{margin:0;font-size:min(3.6vw,4.2vh,16px);color:#f3d9c8}
   <div id="ast"></div><h1>GRAVITY FLIP</h1><p class="sub">ESCAPE PLANET ZYRA</p>
   <p>Flip gravity, grab 3 energy cores per level and charge the rescue beacon.</p>
   <button class="btn" id="play">Play</button>
-  <div class="row"><button class="btn alt sm" id="goL">Levels</button><button class="btn alt sm" id="goD">📅 Daily<span id="dbadge"></span></button><button class="btn alt sm" id="goS">Suits</button><button class="btn alt sm" id="goA">🏆 Awards</button><button class="btn alt sm" id="goG">⚙ Settings</button><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button></div>
+  <div class="row"><button class="btn alt sm" id="goL">Levels</button><button class="btn alt sm" id="goD">📅 Daily<span id="dbadge"></span></button><button class="btn alt sm" id="goS">Suits</button><button class="btn alt sm" id="goV">♾ Survival</button><button class="btn alt sm" id="goA">🏆 Awards</button><button class="btn alt sm" id="goG">⚙ Settings</button><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button></div>
   <div id="beacon"><i id="bci"></i></div><p id="tot"></p>
 </div>
 <div id="lvls" class="scr"><h2 id="lh"></h2><div class="row"><button class="btn alt sm" id="lp">◀</button><div class="grid" id="lg"></div><button class="btn alt sm" id="ln">▶</button></div><button class="btn alt sm back">Back</button></div>
@@ -96,13 +96,13 @@ function $(i){return document.getElementById(i)}
 function all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 
 /* ---- saved data ---- */
-var D={v:2,u:1,s:[],b:[],sk:0,snd:1,mus:1,vol:.8,hap:1,hand:0,diff:1,gh:1,sh:{},ach:{},sec:{},st:{fz:0,ru:0,gm:0,w:{}},dc:{b:0,s:0,l:"",h:{},w:0}};
+var D={v:2,u:1,s:[],b:[],sk:0,snd:1,mus:1,vol:.8,hap:1,hand:0,diff:1,gh:1,sh:{},ach:{},sec:{},sv:{b:0,st:0},st:{fz:0,ru:0,gm:0,w:{}},dc:{b:0,s:0,l:"",h:{},w:0}};
 function readSave(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&typeof o==="object"?o:null}catch(e){return null}}
 var sv=readSave("gflip2")||readSave("gflip2_bak");
 if(sv)for(var k0 in sv)D[k0]=sv[k0];
 /* safe recovery: force every value back into a valid range */
 D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
-D.sk=Math.max(0,+D.sk||0);D.vol=Math.max(0,Math.min(1,isNaN(+D.vol)?.8:+D.vol));D.hap=D.hap?1:0;D.hand=[0,1,2].indexOf(+D.hand)<0?0:+D.hand;if(!D.sh||typeof D.sh!=="object")D.sh={};D.gh=D.gh===0?0:1;["ach","sec"].forEach(function(k){if(!D[k]||typeof D[k]!=="object")D[k]={}});if(!D.st||typeof D.st!=="object")D.st={};D.st.fz=+D.st.fz||0;D.st.ru=+D.st.ru||0;D.st.gm=+D.st.gm||0;if(!D.st.w||typeof D.st.w!=="object")D.st.w={};D.diff=[0,1,2].indexOf(+D.diff)<0?1:+D.diff;
+D.sk=Math.max(0,+D.sk||0);D.vol=Math.max(0,Math.min(1,isNaN(+D.vol)?.8:+D.vol));D.hap=D.hap?1:0;D.hand=[0,1,2].indexOf(+D.hand)<0?0:+D.hand;if(!D.sh||typeof D.sh!=="object")D.sh={};D.gh=D.gh===0?0:1;["ach","sec"].forEach(function(k){if(!D[k]||typeof D[k]!=="object")D[k]={}});if(!D.sv||typeof D.sv!=="object")D.sv={};D.sv.b=+D.sv.b||0;D.sv.st=+D.sv.st||0;if(!D.st||typeof D.st!=="object")D.st={};D.st.fz=+D.st.fz||0;D.st.ru=+D.st.ru||0;D.st.gm=+D.st.gm||0;if(!D.st.w||typeof D.st.w!=="object")D.st.w={};D.diff=[0,1,2].indexOf(+D.diff)<0?1:+D.diff;
 D.dc=D.dc||{};D.dc.h=D.dc.h||{};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=D.dc.l||"";D.dc.w=D.dc.w||0;
 function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}}
 function buzz(n){if(D.hap&&!SIM&&navigator.vibrate){try{navigator.vibrate(n)}catch(e){}}}
@@ -274,10 +274,10 @@ function burst(x,y,n,cols,sp){if(SIM)return;for(var k=0;k<n;k++){var a=Math.rand
 var toastT=0,toastS="";function toast(t){toastS=t;toastT=1.6}
 function show(id){["menu","lvls","skins","pause","over","win","daily","setg","ach"].forEach(function(n){$(n).classList.toggle("on",n===id)});$("hud").classList.toggle("on",id===null);$("pb").classList.toggle("on",id===null);$("ab").classList.toggle("on",id===null);$("ab").classList.toggle("r",D.hand===2)}
 function cnt(){return got.filter(Boolean).length}
-function score(){return Math.min(Math.floor(p.x/20),Math.floor(END/20))+cnt()*100+bgc()*50+Math.round(BON)+(won?200:0)}
+function score(){return (surv?SBASE:0)+Math.min(Math.floor(p.x/20),Math.floor(END/20))+cnt()*100+bgc()*50+Math.round(BON)+(won?200:0)}
 var hs="",hp=-1;
 function hud(){if(state==="menu")return;var s=score(),c=cnt(),pr=Math.min(100,Math.round(p.x/END*100)),key=s+"|"+c+"|"+lv;
-  if(key!==hs){hs=key;$("sc").textContent=s;$("st").textContent=c;$("lvl").textContent=(lv<NL?(lv+1):"Daily")+" · "+(LN[lv]||"")}
+  if(key!==hs){hs=key;$("sc").textContent=s;$("st").textContent=c;$("lvl").textContent=(surv?"Survival "+(SS+1):lv<NL?(lv+1):"Daily")+" · "+(LN[lv]||"")}
   if(pr!==hp){hp=pr;$("pbi").style.width=pr+"%"}
   var fv=FZ>0?Math.round(FZ/2.2*100):FC>0?Math.round((1-FC/11)*100):100,ev=RU>0?Math.round(RU/2.5*100):Math.round(EN),ky=fv+"|"+ev+"|"+(FZ>0)+(RU>0);
   if(ky!==ha){ha=ky;$("bF").style.setProperty("--f",fv+"%");$("bF").className=FZ<=0&&FC<=0?"rdy":"";$("bR").style.setProperty("--f",ev+"%");$("bR").className=RU<=0&&EN>=100?"rdy":""}}
@@ -293,11 +293,11 @@ window.addEventListener("resize",resize);window.addEventListener("orientationcha
 /* ---- Shadow Astronaut: replays your furthest earlier run as a ghost ---- */
 var REC=[],GH=null,GB=false;
 function gkey(){return lv<NL?"L"+lv:"D"+dInfo().key}
-function ghostBuild(){GH=null;if(!D.gh)return;var r=D.sh[gkey()];if(!r||!r.f)return;
+function ghostBuild(){GH=null;if(!D.gh||surv)return;var r=D.sh[gkey()];if(!r||!r.f)return;
   GB=true;SIM=true;var f=r.f,z=r.z||[],zi=0,fi=0,n=0,tr=[];
   while(state==="play"||n===0){state="play";if(zi<z.length&&T>=z[zi][0]){if(z[zi][1]==="f")useFreeze();else useRush();zi++}if(fi<f.length&&T>=f[fi]){if(!inLK(p.x)){comboHit();flipCore()}fi++}update(STEP);n++;if(n%4===0)tr.push([p.x,p.y,p.g]);if(state!=="play"||n>10800)break}
   SIM=false;reset();state="play";GB=false;GH={t:tr,dead:state!=="win"}}
-function ghostSave(){if(SIM||!REC.length&&p.x<200)return;var k=gkey(),o=D.sh[k];if(o&&o.x>=p.x)return;
+function ghostSave(){if(SIM||surv||!REC.length&&p.x<200)return;var k=gkey(),o=D.sh[k];if(o&&o.x>=p.x)return;
   D.sh[k]={x:Math.round(p.x),f:REC.slice(0,300),z:EV.slice(0,40)};
   var ks=Object.keys(D.sh).filter(function(a){return a[0]==="D"}).sort();while(ks.length>7)delete D.sh[ks.shift()];save()}
 function drawGhost(){if(!GH||state!=="play"&&state!=="pause")return;var i=Math.floor(T/(4*STEP))-1;if(i<0||i>=GH.t.length)return;
@@ -307,11 +307,16 @@ function drawGhost(){if(!GH||state!=="play"&&state!=="pause")return;var i=Math.f
   cx.fillStyle="rgba(20,10,60,.8)";cx.beginPath();cx.arc(sx+4,g[1]-g[2]*3,6,0,6.283);cx.fill();
   cx.globalAlpha=.8;cx.fillStyle="#e6dcff";cx.font="700 9px sans-serif";cx.textAlign="center";cx.fillText("SHADOW",sx,g[1]+(g[2]>0?-24:30));cx.restore()}
 function reset(){p={x:0,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};got=[false,false,false];fgd=FG.map(function(){return false});pug=PU.map(function(){return false});bgg=BG.map(function(){return false});cps=null;T=0;parts=[];trail=0;won=false;shake=0;flash=0;dkA=0;hs="";hp=-1;sg=false;REC=[];EV=[];FO=0;FZ=0;FC=0;EN=0;RU=0;CB=0;CT=0;BON=0;if(!SIM&&!GB)ghostBuild()}
-function startLv(n){daily=false;lv=n;build(n);reset();state="play";show(null);hud();ac()}
+function startLv(n){surv=false;daily=false;lv=n;build(n);reset();state="play";show(null);hud();ac()}
 function dInfo(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),key=y+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd,day=Math.floor(Date.UTC(y,m-1,dd)/864e5),e=DL[((day%DL.length)+DL.length)%DL.length];return{key:key,day:day,e:e,w:((day*7+3)%10+10)%10,j:((day%5)+5)%5}}
 function dBest(){return D.dc.h[dInfo().key]||0}
-function startDaily(){var inf=dInfo();daily=true;DW=inf.w;DJ=inf.j;DD=inf.e.d;LV[NL]=inf.e.s;LN[NL]=inf.e.n;LCH[NL]="Today's special level. Beat your best score!";LHINT[NL]="Same level for everyone today";delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud();ac()}
-function restartLv(){if(lv>=NL)startDaily();else startLv(lv)}
+var surv=false,SS=0,SBASE=0,SORD=DL.slice().sort(function(a,b){return a.d-b.d});
+function loadStage(){var e=SORD[SS%SORD.length];daily=true;DW=(SS*3+1)%10;DJ=(SS*2)%5;DD=e.d;LV[NL]=e.s;LN[NL]=e.n;LCH[NL]="Survive! One life. Each stage is harder.";LHINT[NL]="Stage "+(SS+1);delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud()}
+function startSurvival(){surv=true;SS=0;SBASE=0;loadStage();ac()}
+function survWin(){SBASE=score();SS++;if(SS>D.sv.st)D.sv.st=SS;if(SBASE>D.sv.b)D.sv.b=SBASE;save();checkAch();sfx("win");buzz([30,30,30]);toast("STAGE "+(SS+1)+" →");flash=.35;burst(END,200,40,["#7dffd2","#ffd34d","#ffffff"],360);
+  setTimeout(function(){if(surv&&state==="win"){var b=SBASE;loadStage();SBASE=b}},900)}
+function startDaily(){surv=false;var inf=dInfo();daily=true;DW=inf.w;DJ=inf.j;DD=inf.e.d;LV[NL]=inf.e.s;LN[NL]=inf.e.n;LCH[NL]="Today's special level. Beat your best score!";LHINT[NL]="Same level for everyone today";delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud();ac()}
+function restartLv(){if(surv)startSurvival();else if(lv>=NL)startDaily();else startLv(lv)}
 function resumeCP(){if(!cps)return;EV=EV.filter(function(e){return e[0]<=cps.T});FO=0;FZ=0;RU=0;CB=0;REC=REC.filter(function(t){return t<=cps.T});p={x:CPX,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};T=cps.T;got=cps.got.slice();fgd=cps.fgd.slice();pug=cps.pug.slice();bgg=cps.bgg.slice();parts=[];shake=0;flash=0;state="play";show(null);hs="";ac()}
 function dailyRec(sc,w){var k=dInfo().key,c=D.dc;if(sc>(c.h[k]||0))c.h[k]=sc;if(sc>c.b)c.b=sc;
   if(w&&c.l!==k){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+"-"+(y.getMonth()<9?"0":"")+(y.getMonth()+1)+"-"+(y.getDate()<10?"0":"")+y.getDate();c.s=(c.l===yk)?c.s+1:1;c.l=k;c.w++}
@@ -331,6 +336,7 @@ var ACH=[["first","First Escape","Complete any level",function(){return nW()>=1}
 ["world","World Cleared","Complete all 5 levels of one world",function(){for(var w=0;w<10;w++){var a=0;for(var q=0;q<5;q++)if(D.st.w[w*5+q])a++;if(a===5)return true}return false}],
 ["half","Halfway Home","Complete 25 levels",function(){return nW()>=25}],
 ["all","Escape Artist","Complete all 50 levels",function(){return nW()>=50}],
+["surv","Survivor","Reach stage 5 in Survival mode",function(){return D.sv.st>=4}],
 ["daily","Daily Habit","Reach a 3-day Daily Challenge streak",function(){return D.dc.s>=3}]];
 function nW(){var c=0;for(var k in D.st.w)if(D.st.w[k])c++;return c}
 function nSec(){var c=0;for(var k in D.sec)if(D.sec[k])c++;return c}
@@ -344,9 +350,9 @@ function flip(){if(state!=="play")return;if(inLK(p.x)){sfx("deny");return}
   comboHit();flipCore();REC.push(Math.round(T*1000)/1000);burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip");buzz(12)}
 function rating(n){return n===3?"PERFECT":n===2?"GREAT":n===1?"GOOD":"CLEARED"}
 function die(){if(state!=="play")return;state="dead";if(SIM)return;ghostSave();sfx("die");buzz([60,40,90]);shake=1;flash=.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
-  var s=score();if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);
-  setTimeout(function(){if(state==="dead"){var best=lv<NL?(D.b[lv]||0):dBest();$("osc").textContent="Score "+s+"  •  Cores "+cnt()+"/3  •  Gems "+bgc()+"/"+BG.length+"  •  Best "+best;$("cp").style.display=cps?"":"none";show("over")}},800)}
-function win(){if(state!=="play")return;state="win";if(SIM)return;ghostSave();won=true;flash=.35;sfx("win");buzz([30,30,30]);var tm=T;
+  var s=score();if(surv){if(s>D.sv.b){D.sv.b=s;save()}}else if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);
+  setTimeout(function(){if(state==="dead"){var best=lv<NL?(D.b[lv]||0):dBest();$("osc").textContent=surv?"Survival: reached stage "+(SS+1)+"  •  Score "+s+"  •  Best "+D.sv.b+" (stage "+(D.sv.st+1)+")":"Score "+s+"  •  Cores "+cnt()+"/3  •  Gems "+bgc()+"/"+BG.length+"  •  Best "+best;$("cp").style.display=cps&&!surv?"":"none";show("over")}},800)}
+function win(){if(state!=="play")return;state="win";if(SIM)return;if(surv){won=true;survWin();return}ghostSave();won=true;flash=.35;sfx("win");buzz([30,30,30]);var tm=T;
   burst(END,200,70,["#7dffd2","#ffd34d","#ff8a3d","#ffffff"],360);burst(END,200,50,["#ff8ae8","#7df0ff","#ffffff"],520);
   var before=total(),s=score(),n=cnt(),nw=[],isd=lv>=NL;
   if(!isd){D.st.w[lv]=1;if(n>(D.s[lv]||0))D.s[lv]=n;if(s>(D.b[lv]||0))D.b[lv]=s;D.u=Math.max(D.u,Math.min(NL,lv+2));save();nw=SK.filter(function(k){return k[3]>before&&k[3]<=total()})}else dailyRec(s,true);
@@ -361,7 +367,7 @@ function win(){if(state!=="play")return;state="win";if(SIM)return;ghostSave();wo
 function doPause(){if(state==="play"){state="pause";show("pause")}}
 function resume(){if(state==="pause"){state="play";show(null)}}
 function menu(){state="menu";mkMenu();show("menu")}
-function mkMenu(){var t=total(),pc=Math.round(t/(NL*3)*100);$("tot").textContent="Beacon charge "+pc+"% ("+t+"/"+(NL*3)+" cores)  •  Secrets "+nSec()+"/"+NL;$("bci").style.width=pc+"%";$("dbadge").textContent=D.dc.l!==dInfo().key?" ●":"";tog()}
+function mkMenu(){var t=total(),pc=Math.round(t/(NL*3)*100);$("tot").textContent="Beacon charge "+pc+"% ("+t+"/"+(NL*3)+" cores)  •  Secrets "+nSec()+"/"+NL+(D.sv.st?"  •  Survival best: stage "+(D.sv.st+1):"");$("bci").style.width=pc+"%";$("dbadge").textContent=D.dc.l!==dInfo().key?" ●":"";tog()}
 var THM={};
 function thumb(n){if(THM[n])return THM[n];build(n);var c2=document.createElement("canvas");c2.width=96;c2.height=40;var c=c2.getContext("2d"),t=theme(n),g=c.createLinearGradient(0,0,0,40);g.addColorStop(0,t.top);g.addColorStop(.5,t.mid);g.addColorStop(1,t.bot);c.fillStyle=g;c.fillRect(0,0,96,40);
   TH=t;HAZ[0]=t.h[0];mini(c,0,0,96,40,-1,.28);return THM[n]=c2.toDataURL()}
@@ -788,7 +794,7 @@ function intro(){if(state!=="play"||T>INTRO)return;
   var e=Math.min(1,T/.55),ee=1-Math.pow(1-e,3),al=Math.min(1,(INTRO-T)*1.4,e*1.6),cy=92-(1-ee)*70;
   cx.setTransform(S,0,0,S,OX,OY);cx.globalAlpha=al;cx.textAlign="center";
   cx.fillStyle="rgba(10,4,22,.75)";rr(W/2-235,cy,470,98,14);cx.strokeStyle=TH.acc;cx.lineWidth=2;cx.stroke();
-  cx.fillStyle=TH.acc2;cx.font="900 20px Trebuchet MS,Verdana,sans-serif";cx.fillText(lv>=NL?"DAILY CHALLENGE":"LEVEL "+(lv+1)+" – "+WN[wOf(lv)].toUpperCase(),W/2,cy+30);
+  cx.fillStyle=TH.acc2;cx.font="900 20px Trebuchet MS,Verdana,sans-serif";cx.fillText(surv?"SURVIVAL – STAGE "+(SS+1):lv>=NL?"DAILY CHALLENGE":"LEVEL "+(lv+1)+" – "+WN[wOf(lv)].toUpperCase(),W/2,cy+30);
   cx.fillStyle="#fff";cx.font="800 19px Trebuchet MS,Verdana,sans-serif";cx.fillText((LN[lv]||"")+"  ·  Planet "+TH.n,W/2,cy+55);
   cx.fillStyle="#ffd34d";cx.font="700 14px Trebuchet MS,Verdana,sans-serif";cx.fillText("Challenge: "+(LCH[lv]||""),W/2,cy+80);
   mini(cx,W/2-170,cy+108,340,28,-1);
@@ -831,6 +837,7 @@ var setFrom="menu";
 var DF=["Easy","Normal","Hard"],HD=["Tap anywhere","Right side only","Left side only"],DN=["Slower game speed. Good for learning.","Standard speed. All levels were bot-tested here.","Faster game speed. Extra challenge."];
 function setUI(){$("sDf").textContent=DF[D.diff];$("sHd").textContent=HD[D.hand];$("sVo").value=Math.round(D.vol*100);$("sHp").textContent="📳 Vibration "+(D.hap?"on":"off");$("sGh").textContent="👻 Shadow "+(D.gh?"on":"off");$("sNote").textContent=DN[D.diff]}
 function openSet(from){setFrom=from;state=from==="pause"?"pause":"menu";setUI();tog();show("setg")}
+$("goV").addEventListener("click",function(){sfx("click");startSurvival()});
 $("goA").addEventListener("click",function(){sfx("click");mkAch();show("ach")});
 $("aBk").addEventListener("click",function(){sfx("click");menu()});
 $("goG").addEventListener("click",function(){sfx("click");openSet("menu")});
@@ -848,7 +855,7 @@ $("rst").addEventListener("click",restartLv);
 $("retry").addEventListener("click",restartLv);$("cp").addEventListener("click",resumeCP);$("goD").addEventListener("click",function(){sfx("click");mkDaily();show("daily")});$("dplay").addEventListener("click",function(){sfx("click");startDaily()});$("dshare").addEventListener("click",shareDaily);
 $("again").addEventListener("click",restartLv);
 $("next").addEventListener("click",function(){startLv(Math.min(NL-1,lv+1))});
-function toL(){state="menu";if(lv>=NL){mkDaily();show("daily");return}page=wOf(lv);mkLv();show("lvls")}
+function toL(){state="menu";if(surv){surv=false;menu();return}if(lv>=NL){mkDaily();show("daily");return}page=wOf(lv);mkLv();show("lvls")}
 $("pm").addEventListener("click",toL);$("m1").addEventListener("click",toL);$("m2").addEventListener("click",toL);
 mkMenu();reset();
 var last=0,acc=0;
