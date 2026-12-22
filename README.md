@@ -15,9 +15,21 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - Secret crystals 🔮: one hidden crystal in each of the 50 levels. Each position was checked by the bot (a winning route that collects it exists). Found secrets are saved.
 - 14 achievements (🏆 Awards screen), saved on the device.
 - Survival ♾: one life, endless chain of verified stages with rising difficulty, score carries over; best stage and score saved.
+- **Cosmos layer (reasons to come back every day)**
+  1. Living Sky – the background tints with your real time of day (dawn, day, dusk, night); first win in each phase each day gives +15 stardust.
+  2. Cosmic Weather – a new daily sky effect (Meteor Shower, Solar Flare, Ion Storm, Gravity Tide, Calm).
+  3. Pip – a companion orb that levels up and gets lonely (-4% mood per hour away). Happy Pip gives perks. Feed it with stardust.
+  4. Gravity DNA – your flip speed, rhythm and survival rate become a play-style title (Glider, Metronome, Navigator, Weaver, Storm Dancer), with Share.
+  5. Distress Signals – 24 story transmissions from the stranded crew; one arrives per new day played (plus one per 15 cores).
+  6. Cosmic Chest – free every 8 hours: stardust, Rush Boosts, Pip treats, jackpots.
+  7. Flip Music – every flip plays a pentatonic note that climbs with your combo.
+  8. Shake to Freeze – shake the phone to use Time Freeze (setting).
+  9. Star Chart – 50 stars in 10 constellations light up as you finish levels; gold rings for secrets.
+  10. Gravity Wager – stake 10/25/50 stardust before a level: all 3 cores triples it, fewer cores refunds, dying loses it.
 - Settings: difficulty (Easy/Normal/Hard), tap area (anywhere / right side / left side), volume, music, sound, vibration
 
 ## Version history
+- **v3.0** – Cosmos layer (10 return-play features).
 - **v2.4** – Survival mode (+ Survivor achievement).
 - **v2.3** – Secret crystals in all 50 levels, 14 achievements, Awards screen.
 - **v2.2** – Shadow Astronaut ghost, Gravity Combo, Energy Rush, Time Freeze with HUD buttons and visual feedback.
@@ -26,6 +38,7 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - **v1.x** – Original game, 30 levels, alien-planet reskin, red astronaut.
 
 ## Testing notes
+- v3.0: Cosmos hub, Pip, Signals, Chest, DNA, Star chart, wager stake/refund/loss, stardust + sky bonus, shake event, dusk tint tested in headless Chrome with a faked clock; bot passes levels 8, 21, 45 (the Cosmos layer is disabled inside the bot). Real accelerometer shake, real day-to-day timers (chest, signals, Pip mood decay) and the feel of Flip Music were NOT tested on a real phone.
 - v2.4: Survival tested in headless Chrome (stage chaining via forced stage ends, death screen, best saved, retry, leave to menu, no console errors). Stages reuse the 44 bot-verified Daily levels in order of difficulty; stages after a forced skip were not played through by a human.
 - v2.3: secret positions come from bot-found winning routes and were replay-verified in the real engine (50/50). Bot re-run on levels 1, 13, 31, 50 (pass). Awards screen, secret pickup + save and achievement unlock tested in headless Chrome. Daily levels have no secrets.
 - v2.2: bot re-run on levels 5, 12, 25, 38, 50 (all pass; abilities are off in the bot, so beatability is unchanged). Browser tests: ability buttons, freeze overlay, combo text, ghost drawing, random-play on 15 levels + daily with abilities, no console errors. Ghost may drift slightly from your real run because the replay runs at a fixed time step.
