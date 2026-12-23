@@ -295,11 +295,11 @@ window.addEventListener("resize",resize);window.addEventListener("orientationcha
 /* ---- Shadow Astronaut: replays your furthest earlier run as a ghost ---- */
 var REC=[],GH=null,GB=false;
 function gkey(){return lv<NL?"L"+lv:"D"+dInfo().key}
-function ghostBuild(){GH=null;if(!D.gh||surv)return;var r=D.sh[gkey()];if(!r||!r.f)return;
+function ghostBuild(){GH=null;if(!D.gh||surv||lv<5)return;var r=D.sh[gkey()];if(!r||!r.f)return;
   GB=true;SIM=true;var f=r.f,z=r.z||[],zi=0,fi=0,n=0,tr=[];
   while(state==="play"||n===0){state="play";if(zi<z.length&&T>=z[zi][0]){if(z[zi][1]==="f")useFreeze();else useRush();zi++}if(fi<f.length&&T>=f[fi]){if(!inLK(p.x)){comboHit();flipCore()}fi++}update(STEP);n++;if(n%4===0)tr.push([p.x,p.y,p.g]);if(state!=="play"||n>10800)break}
   SIM=false;reset();state="play";GB=false;GH={t:tr,dead:state!=="win"}}
-function ghostSave(){if(SIM||surv||!REC.length&&p.x<200)return;var k=gkey(),o=D.sh[k];if(o&&o.x>=p.x)return;
+function ghostSave(){if(SIM||surv||lv<5||!REC.length&&p.x<200)return;var k=gkey(),o=D.sh[k];if(o&&o.x>=p.x)return;
   D.sh[k]={x:Math.round(p.x),f:REC.slice(0,300),z:EV.slice(0,40)};
   var ks=Object.keys(D.sh).filter(function(a){return a[0]==="D"}).sort();while(ks.length>7)delete D.sh[ks.shift()];save()}
 function drawGhost(){if(!GH||state!=="play"&&state!=="pause")return;var i=Math.floor(T/(4*STEP))-1;if(i<0||i>=GH.t.length)return;
@@ -798,7 +798,7 @@ function mini(c,x,y,w,h,prog,bga){
   if(CPX){c.fillStyle="#fff";c.fillRect(X(CPX),y,1,h)}
   c.fillStyle="#7dffd2";c.beginPath();c.arc(x+w-2,y+h/2,Math.min(4,h/3),0,6.283);c.fill();
   if(prog>=0){c.fillStyle="#fff";c.fillRect(x+Math.min(w-1,prog*w),y-1,1.5,h+2)}}
-var INTRO=3.4;
+var INTRO=1.8;
 function intro(){if(state!=="play"||T>INTRO)return;
   var e=Math.min(1,T/.55),ee=1-Math.pow(1-e,3),al=Math.min(1,(INTRO-T)*1.4,e*1.6),cy=92-(1-ee)*70;
   cx.setTransform(S,0,0,S,OX,OY);cx.globalAlpha=al;cx.textAlign="center";

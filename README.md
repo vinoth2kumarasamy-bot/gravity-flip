@@ -44,3 +44,7 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - v2.2: bot re-run on levels 5, 12, 25, 38, 50 (all pass; abilities are off in the bot, so beatability is unchanged). Browser tests: ability buttons, freeze overlay, combo text, ghost drawing, random-play on 15 levels + daily with abilities, no console errors. Ghost may drift slightly from your real run because the replay runs at a fixed time step.
 - Levels 12, 30 and 50 re-checked with the bot after v2.1 (Normal difficulty). Easy and Hard change game speed only and are not bot-verified.
 - Settings, save recovery from a corrupt save, reload persistence, pause/resume and blur-pause tested in headless Chrome. Not yet tested on a real Android phone.
+
+### v3.0.1
+- Shadow Astronaut no longer appears on levels 1-5 (it starts from level 6 and in Daily Challenge). Tested in a desktop browser: no Shadow on level 3, Shadow shown on level 6.
+- Level intro box (level name, planet, challenge) now shows for 1.8 s instead of 3.4 s.
