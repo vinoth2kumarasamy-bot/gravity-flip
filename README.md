@@ -48,3 +48,10 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 ### v3.0.1
 - Shadow Astronaut no longer appears on levels 1-5 (it starts from level 6 and in Daily Challenge). Tested in a desktop browser: no Shadow on level 3, Shadow shown on level 6.
 - Level intro box (level name, planet, challenge) now shows for 1.8 s instead of 3.4 s.
+
+### v3.1 - 3D graphics
+- New WebGL2 scenery layer (no libraries, no downloads): procedural noise, normal maps, roughness maps, ambient occlusion, soft directional shadows, subsurface scattering, planar reflection, water caustics, Fresnel rim light, volumetric fog, emissive bloom, ACES filmic tone mapping, plus procedural instancing and PBR materials.
+- Settings > 3D graphics: High / Low / Off. If the phone is slow the game lowers the 3D resolution, then returns to the classic 2D look. No WebGL2 = classic 2D look.
+- Gameplay hazards, astronaut and gems are still 2D. Physics and levels are unchanged.
+- Fixed (bug since v3.0): on high-resolution screens the floor and hazards were drawn in the wrong place outside 8:00-17:00.
+- Tested in desktop Chrome with software 3D: all 10 worlds viewed, hole position compared with 2D at 3 screen shapes, settings, saved choice, lost 3D context, slow-device fallback, no-WebGL fallback. NOT tested: speed, heat and battery use on a real phone.
