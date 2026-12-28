@@ -55,3 +55,10 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - Gameplay hazards, astronaut and gems are still 2D. Physics and levels are unchanged.
 - Fixed (bug since v3.0): on high-resolution screens the floor and hazards were drawn in the wrong place outside 8:00-17:00.
 - Tested in desktop Chrome with software 3D: all 10 worlds viewed, hole position compared with 2D at 3 screen shapes, settings, saved choice, lost 3D context, slow-device fallback, no-WebGL fallback. NOT tested: speed, heat and battery use on a real phone.
+
+### v3.2 - Coloured lighting
+- Glowing objects (energy cores, gems, lasers, comets, rotors, pods, power-ups, gates, teleporters, exit portal) are now real lights: they tint nearby floor, rock and crystal in their own colour and glow in the air.
+- Ceiling lamps every 430 units with volumetric beams, drifting dust and pools of light on the floor.
+- Colour grading per planet: cool shadows, planet-coloured highlights, a little more contrast and saturation.
+- High uses up to 8 object lights at once, Low uses 4. Gameplay, physics and levels unchanged.
+- Tested in desktop Chrome with software 3D: all 10 worlds viewed, settings and fallbacks re-checked, bot replay on levels 1, 12, 23, 42. NOT tested: speed, heat and battery use on a real phone.
