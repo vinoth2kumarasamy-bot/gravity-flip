@@ -62,3 +62,9 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - Colour grading per planet: cool shadows, planet-coloured highlights, a little more contrast and saturation.
 - High uses up to 8 object lights at once, Low uses 4. Gameplay, physics and levels unchanged.
 - Tested in desktop Chrome with software 3D: all 10 worlds viewed, settings and fallbacks re-checked, bot replay on levels 1, 12, 23, 42. NOT tested: speed, heat and battery use on a real phone.
+
+### v3.3 - 3D actors, stage 1
+- The astronaut, energy cores and gems are now 3D. The astronaut barrel-rolls when gravity flips, swings arms and legs, has a glass visor and jet flame, and picks up the colour of nearby lights. All 8 suits work; Chrome and Royal are metallic.
+- Same size and collision as before: physics, levels and pickups unchanged. With 3D off or unsupported, the flat drawings are used.
+- Tested in desktop Chrome with software 3D: every suit used in a test picture except Crimson, all 50 levels drawn, settings and fallbacks, bot on levels 1, 17, 33, 50, pause menu 20 times. NOT tested: real phone.
+- Next (stage 2): 3D spikes, saws, pillars and gates.
