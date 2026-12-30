@@ -1,5 +1,6 @@
 package com.escapezyra.game;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -152,6 +153,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    @SuppressLint("GestureBackNavigation") // Android 13+ uses the callback registered in onCreate
     @SuppressWarnings("deprecation") // Android 12 and older
     public void onBackPressed() {
         goBack();
