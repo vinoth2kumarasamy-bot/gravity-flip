@@ -53,3 +53,17 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v5
         with: { name: "phone-${{ matrix.api }}", path: out }
+  collect:
+    # keeps the newest test app, pictures and logs on a side branch (never on main)
+    needs: [build, phone]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with: { path: all }
+      - run: |
+          cp -r all /tmp/all; git checkout --orphan build-output; git rm -rfq .; rm -rf all; cp -r /tmp/all/. .
+          git config user.name "build"; git config user.email "build@users.noreply.github.com"
+          git add -A; git commit -qm "Results for $GITHUB_SHA"; git push -f origin build-output
