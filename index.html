@@ -629,7 +629,7 @@ var R3=(function(){
       gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1,gl.COLOR_ATTACHMENT2]);gl.uniform1f(pr.u.uM,m);gl.drawArrays(gl.TRIANGLES,0,3);
       s.forEach(function(t){gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D)});out.push(s)}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.deleteProgram(pr.p);return out}
-  function init(){try{gl=gl||g3.getContext("webgl2",{alpha:true,antialias:false,powerPreference:"high-performance"});if(!gl){why="no WebGL2";return false}
+  function init(){try{gl=gl||g3.getContext("webgl2",{failIfMajorPerformanceCaveat:!window.GF_TEST,alpha:true,antialias:false,powerPreference:"high-performance"});if(!gl){why="no WebGL2";return false}
       vao0=gl.createVertexArray();P.sky=prog(vsF,fsS);P.ins=prog(vsI,fsI);P.pl=prog(vsP,fsP);P.sh=prog(vsI,fsD);P.vol=prog(vsF,fsV);P.blm=prog(vsF,fsB);P.out=prog(vsF,fsO);P.act=prog(vsF,fsA);tg=null;shT=null;mesh.rock=grid(12,6);mesh.cry=grid(6,5);mesh.col=grid(4,8);T3=mkTex();skyT=gl.createTexture();skyK="";rf=null;rW=0;while(gl.getError()&&!gl.isContextLost());ok=true}
     catch(e){why=String(e.message||e);ok=false}return ok}
   g3.addEventListener("webglcontextlost",function(e){e.preventDefault();ok=false});
@@ -720,7 +720,13 @@ var R3=(function(){
   /* places a finished actor picture on the 2D canvas; false = 3D is off, so the caller draws the flat version */
   function put(i,x,y,k){if(!AC)return false;var c=[AC,AC>>1,AC>>2][i],e=AX[i]*k;cx.drawImage(g3,[0,AC,AC+(AC>>1)][i],g3.height-c,c,c,x-e,y-e,2*e,2*e);return true}
   /* phones that cannot keep up get a lower 3D resolution, then the classic 2D look */
-  function pace(ts){var d=ts-lastT;lastT=ts;if(lock||!on()||document.hidden||d>250||d<=0)return;if(d>26)slow+=d;else slow=Math.max(0,slow-d*.7);if(slow>2200){slow=0;if(tier<2)tier++;else{drop=true;if(state==="play"||state==="pause"){toastS="Classic graphics for smooth play";toastT=2}}}}
+  var crawl=0;
+  /* too slow for 3D: first a smaller picture, then the classic look. Very slow frames (over 0.12 s) for about a second switch at once,
+     and the choice is saved, so a weak phone is not slow again next time. Settings can turn 3D back on. */
+  function classic(){drop=true;D.g3=0;save();toastS="Classic graphics for smooth play";toastT=2.5}
+  function pace(ts){var d=ts-lastT;lastT=ts;if(lock||!on()||document.hidden||d<=0||d>4000)return;
+    if(d>120){if(++crawl>=8){crawl=0;classic();return}}else if(d<60)crawl=0;
+    d=Math.min(d,250);if(d>26)slow+=d;else slow=Math.max(0,slow-d*.7);if(slow>2200){slow=0;if(tier<2)tier++;else classic()}}
   return{init:init,on:on,render:render,actors:actors,put:put,off:function(){AC=0},pace:pace,seg:function(f,a,b){segs[f?0:1].push([a,b])},begin:function(x,y){segs=[[],[]];sx=x;sy=y},reset:function(){tier=0;slow=0;drop=false},info:function(){return{lights:LNo,ok:ok,why:why,tier:tier,drop:drop,w:g3.width,h:g3.height,inst:R3I,err:gl?gl.getError():-1}},lock:function(v){lock=v},cv:g3}
 })();
 /* ---- drawing (alien planet Zyra) ---- */
@@ -1128,7 +1134,7 @@ $("ln").addEventListener("click",function(){if(page<9){page++;mkLv();sfx("click"
 var setFrom="menu";
 var DF=["Easy","Normal","Hard"],HD=["Tap anywhere","Right side only","Left side only"],DN=["Slower game speed. Good for learning.","Standard speed. The way the game is meant to be played.","Faster game speed. Extra challenge."];
 var G3N=["Off","Low","High"];
-function setUI(){$("sG3").textContent="💎 3D graphics "+(R3.info().ok?(D.g3&&!R3.on()?"Off (phone too slow)":G3N[D.g3]):"not supported");$("sDf").textContent=DF[D.diff];$("sHd").textContent=HD[D.hand];$("sVo").value=Math.round(D.vol*100);$("sHp").textContent="📳 Vibration "+(D.hap?"on":"off");$("sGh").textContent="👻 Shadow "+(D.gh?"on":"off");$("sFm").textContent="🎶 Flip notes "+(D.fm?"on":"off");$("sSk").textContent="📳 Shake=Freeze "+(D.shk?"on":"off");$("sNote").textContent=DN[D.diff]}
+function setUI(){$("sG3").textContent="💎 3D graphics "+(R3.info().ok?(R3.info().drop?"Off (phone too slow)":G3N[D.g3]):"not supported");$("sDf").textContent=DF[D.diff];$("sHd").textContent=HD[D.hand];$("sVo").value=Math.round(D.vol*100);$("sHp").textContent="📳 Vibration "+(D.hap?"on":"off");$("sGh").textContent="👻 Shadow "+(D.gh?"on":"off");$("sFm").textContent="🎶 Flip notes "+(D.fm?"on":"off");$("sSk").textContent="📳 Shake=Freeze "+(D.shk?"on":"off");$("sNote").textContent=DN[D.diff]}
 function openSet(from){setFrom=from;state=from==="pause"?"pause":"menu";setUI();tog();show("setg")}
 $("goV").addEventListener("click",function(){sfx("click");startSurvival()});
 $("goC").addEventListener("click",function(){sfx("click");openCosmos()});

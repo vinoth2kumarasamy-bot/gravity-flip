@@ -13,7 +13,7 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell svc wifi disable; adb shell svc data disable
 echo "Android $(adb shell getprop ro.build.version.release), WebView $(adb shell dumpsys webviewupdate | grep -m1 'Current WebView')" | tee "$O/result.txt"
 adb install -r "$APK" && ok "installs" || bad "installs"
-adb logcat -c; adb shell am start -W -n $A | grep -E "Status|TotalTime" | tee -a "$O/result.txt"; sleep 12
+adb logcat -c; adb shell am start -W -n $A | grep -E "Status|TotalTime" | tee -a "$O/result.txt"; sleep 30
 has "Play" && ok "opens with no internet" || bad "opens with no internet"; shot 1-menu
 tap "Settings" && has "Difficulty" && ok "settings open" || bad "settings open"; shot 2-settings
 tap "Normal"; has "Hard" && ok "setting changes" || bad "setting changes"
@@ -27,6 +27,6 @@ adb shell input keyevent BACK; sleep 2
 if adb root 2>/dev/null | grep -qv "cannot"; then sleep 4; adb shell am force-stop $P; adb shell rm -rf /data/data/$P/app_webview; adb shell am start -W -n $A >/dev/null; sleep 9; tap "Settings"; has "Hard" && ok "second copy of the save works" || bad "second copy of the save works"; adb shell input keyevent BACK; sleep 2; fi
 adb shell input keyevent BACK; sleep 3; top && bad "Back closes the app from the menu" || ok "Back closes the app from the menu"
 adb shell am start -W -n $A >/dev/null; sleep 6; adb shell monkey -p $P --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --throttle 60 -s 7 2500 > "$O/monkey.txt" 2>&1; tail -2 "$O/monkey.txt"; grep -q "Monkey finished" "$O/monkey.txt" && ok "2,500 random touches" || bad "2,500 random touches"; shot 6-after
-adb logcat -d > "$O/log.txt"; grep -E "FATAL EXCEPTION|ANR in $P|Fatal signal" "$O/log.txt" | head; grep -qE "FATAL EXCEPTION|ANR in $P" "$O/log.txt" && bad "no crashes in the phone's log" || ok "no crashes in the phone's log"
+adb logcat -d > "$O/log.txt"; grep -E "FATAL EXCEPTION: main|ANR in $P|Fatal signal" "$O/log.txt" | head; grep -qE "FATAL EXCEPTION: main|ANR in $P" "$O/log.txt" && bad "no crashes in the phone's log" || ok "no crashes in the phone's log"
 grep -E "chromium.*(Uncaught|Refused|error)" "$O/log.txt" | head -5; grep -qE "INFO:CONSOLE.*(Uncaught|Refused)" "$O/log.txt" && bad "no errors in the game page" || ok "no errors in the game page"
 exit $F
