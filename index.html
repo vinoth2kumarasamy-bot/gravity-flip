@@ -672,7 +672,7 @@ var R3=(function(){
     a.sort(function(p,q){return p.d-q.d});a=a.slice(0,L.hq?8:4);var lp=[],lc=[];a.forEach(function(q){lp.push.apply(lp,q.v);lc.push.apply(lc,q.c)});L.lp=new Float32Array(lp);L.lc=new Float32Array(lc);LNo=a.length}
   var LNo=0;
   function render(){if(!on())return;
-    var i=state==="menu"?0:lv,t=theme(i),cam=state==="menu"?TT*60:p.x-PX,q=[1,.8,.62][tier],cap=D.g3>1?1440:960,k=Math.min(1,cap/cv.width)*q,w=Math.max(2,Math.round(cv.width*k)),h=Math.max(2,Math.round(cv.height*k));if(g3.width!==w||g3.height!==h){g3.width=w;g3.height=h}
+    var i=state==="menu"?0:lv,t=theme(i),cam=state==="menu"?TT*60:p.x-PX,q=[1,.8,.62][tier],cap=D.g3>1?1152:800,k=Math.min(1,cap/cv.width)*q,w=Math.max(2,Math.round(cv.width*k)),h=Math.max(2,Math.round(cv.height*k));if(g3.width!==w||g3.height!==h){g3.width=w;g3.height=h}
     sky(i);
     var v=[-OX/S-sx,-OY/S-sy,cv.width/S,cv.height/S],mid=rgb(t.mid),top=rgb(t.top),bot=rgb(t.bot),pa=rgb(t.pa),em=rgb(t.acc),r0=rgb(t.r[0]),mx=Math.max(r0[0],r0[1],r0[2],.01),br=.62/mx,sk=rgb("hsl("+t.H+",40%,60%)");
     var L={v:v,cam:cam,seed:(i%97)+1,mat:MAT[t.w],shp:SHP[t.w],fog:[0,1,2].map(function(n){return bot[n]*.8+mid[n]*.2}),fd:1500,hq:D.g3>1&&tier<2,sun:SUN,la:SLA,lb:SLB,sunC:[0,1,2].map(function(n){return(.55+.45*pa[n])*1.9}),
@@ -1152,7 +1152,12 @@ function loop(ts){
   if(window.innerWidth<2||window.innerHeight<2){last=ts;requestAnimationFrame(loop);return}
 requestAnimationFrame(loop);var dt=Math.min(Math.max((ts-last)/1000,0),.05);last=ts;
   if(!WAIT){acc+=dt;var n=0;while(acc>=STEP&&n<8){update(STEP);acc-=STEP;n++}if(n>=8)acc=0;hud()}
-  draw();R3.pace(ts)}
+  R3.pace(ts);
+  /* less heat and battery use: physics always runs at full speed, but pictures are limited.
+     Playing: about 60 a second on 120 Hz phones. Menus and results: about 30. Paused: about 10 */
+  var gap=state==="play"?(D.g3===1?14.5:10.5):state==="pause"?95:30;
+  if(ts-drawT<gap&&ts>=drawT&&state===drawS)return;drawT=ts;drawS=state;draw()}
+var drawT=0,drawS="";
 requestAnimationFrame(loop);
 
 /* ---- COSMOS: return-play layer (sky, weather, Pip, DNA, signals, chest, music, shake, chart, wager) ---- */
