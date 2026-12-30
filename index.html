@@ -30,7 +30,7 @@ p{margin:0;font-size:min(calc(var(--vw)*3.6),calc(var(--vh)*4.2),16px);color:#f3
 .btn:disabled{opacity:.35}
 #ag,#sgl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;max-height:calc(var(--vh)*62);overflow:auto;width:min(calc(var(--vw)*94),640px);touch-action:pan-y}.ar{display:flex;gap:8px;align-items:center;text-align:left;opacity:.45;background:rgba(255,255,255,.05);border-radius:10px;padding:5px 9px;font-size:min(calc(var(--vw)*3),calc(var(--vh)*3.6),13px)}.ar.on{opacity:1;background:rgba(255,211,77,.12);box-shadow:inset 0 0 0 1px rgba(255,211,77,.5)}.ar b{font-size:1.5em}.ar u{display:block;text-decoration:none;font-weight:900;color:#ffd34d}.ar em{font-style:normal;opacity:.85}
 #ci_b{text-align:center;max-width:calc(var(--vw)*94);font-size:min(calc(var(--vw)*3.6),calc(var(--vh)*4.2),15px)}#ci_b p{margin:3px 0}.sm{font-size:.85em;opacity:.85}#sgl{grid-template-columns:1fr;max-height:calc(var(--vh)*48)}.cb{display:block;width:min(calc(var(--vw)*60),260px);height:8px;margin:0 auto;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}.cb i{display:block;height:100%}#wxl{margin:2px;font-size:min(calc(var(--vw)*3),calc(var(--vh)*3.6),13px);color:#ffd34d}
-.sl{min-width:92px;text-align:right;font-weight:900;color:#aef}#sVo{width:min(calc(var(--vw)*46),220px);accent-color:#7dffd2}#sNote{margin:2px 0;font-size:min(calc(var(--vw)*3.2),calc(var(--vh)*3.8),13px)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}.sl{min-width:92px;text-align:right;font-weight:900;color:#aef}#sVo{width:min(calc(var(--vw)*46),220px);accent-color:#7dffd2}#sNote{margin:2px 0;font-size:min(calc(var(--vw)*3.2),calc(var(--vh)*3.8),13px)}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:min(calc(var(--vw)*76),520px)}
 .grid.g4{grid-template-columns:repeat(4,1fr);width:min(calc(var(--vw)*88),520px)}
 .cell{border:2px solid rgba(125,255,210,.45);border-radius:12px;background:rgba(60,20,34,.75);color:#fff;font:900 min(calc(var(--vw)*5),calc(var(--vh)*6),22px) "Trebuchet MS",Verdana,sans-serif;padding:5px 2px;cursor:pointer;box-shadow:inset 0 0 12px rgba(255,120,60,.14)}
@@ -64,7 +64,7 @@ p{margin:0;font-size:min(calc(var(--vw)*3.6),calc(var(--vh)*4.2),16px);color:#f3
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" role="img" aria-label="Gravity Flip game. Tap or press Space to flip gravity."></canvas>
 <div id="pb"><i id="pbi"></i></div>
 <div id="ab"><button id="bF" aria-label="Time Freeze">❄<small>FREEZE</small></button><button id="bR" aria-label="Energy Rush">⚡<small>RUSH</small></button></div>
 <div id="hud"><span>Score <b id="sc">0</b></span><span id="lvl"></span><span>Cores <b id="st">0</b>/3</span><button id="pz" aria-label="Pause">❚❚</button></div>
@@ -81,10 +81,9 @@ p{margin:0;font-size:min(calc(var(--vw)*3.6),calc(var(--vh)*4.2),16px);color:#f3
 <div id="cinfo" class="scr"><h2 id="ci_t"></h2><div id="ci_b"></div><div class="row" id="ci_a"></div><button class="btn alt sm" id="ciBk">Back</button></div>
 <div id="ach" class="scr"><h2 id="ah"></h2><div id="ag"></div><button class="btn alt sm" id="aBk">Back</button></div>
 <div id="setg" class="scr"><h2>Settings</h2>
-<div class="row"><span class="sl">Difficulty</span><button class="btn alt sm" id="sDf"></button></div>
-<div class="row"><span class="sl">Controls</span><button class="btn alt sm" id="sHd"></button></div>
+<div class="row"><span class="sl">Difficulty</span><button class="btn alt sm" id="sDf"></button><span class="sl">Controls</span><button class="btn alt sm" id="sHd"></button></div>
 <div class="row"><span class="sl">Volume</span><input type="range" id="sVo" min="0" max="100" aria-label="Volume"></div>
-<div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="sHp"></button><button class="btn alt sm" id="sGh"></button><button class="btn alt sm" id="sFm"></button><button class="btn alt sm" id="sSk"></button></div><div class="row"><button class="btn alt sm" id="sG3"></button></div>
+<div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="sHp"></button><button class="btn alt sm" id="sGh"></button><button class="btn alt sm" id="sFm"></button><button class="btn alt sm" id="sSk"></button></div><div class="row"><button class="btn alt sm" id="sG3"></button><button class="btn alt sm" id="sAb">ⓘ About & privacy</button><button class="btn alt sm" id="sRs">🗑 Erase progress</button></div>
 <p id="sNote" class="sub"></p><button class="btn alt sm" id="sBk">Back</button></div>
 <div id="pause" class="scr"><h2>Paused</h2><div class="row"><button class="btn" id="res">Resume</button><button class="btn alt" id="rst">Restart</button></div><div class="row"><button class="btn alt sm tS"></button><button class="btn alt sm tM"></button><button class="btn alt sm" id="pm">Levels</button><button class="btn alt sm" id="pg">⚙</button></div></div>
 <div id="over" class="scr"><h2>Crashed!</h2><p id="osc"></p><div class="row"><button class="btn" id="retry">Try again</button><button class="btn alt" id="cp" style="display:none">From checkpoint</button><button class="btn alt" id="m1">Levels</button></div></div>
@@ -103,13 +102,21 @@ function all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 /* ---- saved data ---- */
 var D={v:2,u:1,s:[],b:[],sk:0,snd:1,mus:1,vol:.8,hap:1,hand:0,diff:1,gh:1,sh:{},ach:{},sec:{},sv:{b:0,st:0},st:{fz:0,ru:0,gm:0,w:{}},dc:{b:0,s:0,l:"",h:{},w:0}};
 function readSave(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&typeof o==="object"?o:null}catch(e){return null}}
-var sv=readSave("gflip2")||readSave("gflip2_bak");
-if(sv)for(var k0 in sv)D[k0]=sv[k0];
+/* GFA is the small bridge the Android app adds: a second copy of the save, and the phone's share menu */
+var GV="3.5.0",APP=window.GFA||null;
+function readApp(){try{var o=APP&&JSON.parse(APP.load());return o&&typeof o==="object"?o:null}catch(e){return null}}
+var sv=readSave("gflip2")||readSave("gflip2_bak")||readApp();
+if(sv)Object.keys(sv).forEach(function(k){if(k!=="__proto__"&&Object.prototype.hasOwnProperty.call(D,k)||/^(meta|pip|chest|inv|dna|g3|fm|shk|wgi)$/.test(k))D[k]=sv[k]});
 /* safe recovery: force every value back into a valid range */
-D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
+function fixD(){D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
 D.sk=Math.max(0,+D.sk||0);D.vol=Math.max(0,Math.min(1,isNaN(+D.vol)?.8:+D.vol));D.hap=D.hap?1:0;D.hand=[0,1,2].indexOf(+D.hand)<0?0:+D.hand;if(!D.sh||typeof D.sh!=="object")D.sh={};D.gh=D.gh===0?0:1;["ach","sec"].forEach(function(k){if(!D[k]||typeof D[k]!=="object")D[k]={}});if(!D.sv||typeof D.sv!=="object")D.sv={};D.sv.b=+D.sv.b||0;D.sv.st=+D.sv.st||0;if(!D.st||typeof D.st!=="object")D.st={};D.st.fz=+D.st.fz||0;D.st.ru=+D.st.ru||0;D.st.gm=+D.st.gm||0;if(!D.st.w||typeof D.st.w!=="object")D.st.w={};D.diff=[0,1,2].indexOf(+D.diff)<0?1:+D.diff;
-D.dc=D.dc||{};D.dc.h=D.dc.h||{};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=D.dc.l||"";D.dc.w=D.dc.w||0;
-function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}}
+if(!D.dc||typeof D.dc!=="object")D.dc={};if(!D.dc.h||typeof D.dc.h!=="object")D.dc.h={};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=typeof D.dc.l==="string"?D.dc.l.slice(0,10):"";D.dc.w=+D.dc.w||0;D.dc.b=+D.dc.b||0;D.dc.s=+D.dc.s||0;D.u=Math.floor(D.u);D.sk=Math.floor(D.sk);
+  /* levels: 0-3 cores and a sane best score, whatever the file says */
+  var i,q=[],b=[];for(i=0;i<50;i++){q[i]=Math.max(0,Math.min(3,Math.floor(+D.s[i]||0)));b[i]=Math.max(0,Math.min(1e6,Math.floor(+D.b[i]||0)))}D.s=q;D.b=b;
+  Object.keys(D.dc.h).forEach(function(k){var v=+D.dc.h[k];if(!/^\d{4}-\d\d-\d\d$/.test(k)||!(v>=0))delete D.dc.h[k];else D.dc.h[k]=Math.floor(v)});
+  Object.keys(D.sh).forEach(function(k){var g=D.sh[k];if(!g||!Array.isArray(g.f)||g.z&&!Array.isArray(g.z))delete D.sh[k]})}
+fixD();
+function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}if(APP)try{APP.save(JSON.stringify(D))}catch(e){}}
 function buzz(n){if(D.hap&&!SIM&&navigator.vibrate){try{navigator.vibrate(n)}catch(e){}}}
 function total(){var t=0;for(var i=0;i<NL;i++)t+=D.s[i]||0;return t}
 // name, suit colour, dark accent, cores needed, trail colour, visor colour
@@ -234,6 +241,8 @@ function build(i){
 
 /* ---- sound ---- */
 var AC=null;
+function hush(h){if(AC)try{h?AC.suspend():AC.resume()}catch(e){}}
+var CALM=window.matchMedia?matchMedia("(prefers-reduced-motion:reduce)"):{matches:false};
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
 function tone(f,d,ty,v,t0,f2){v=v*D.vol;var a=ac();if(!a)return;var t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function sfx(k){if(!D.snd||SIM)return;
@@ -325,7 +334,7 @@ function survWin(){dust(8);SBASE=score();SS++;if(SS>D.sv.st)D.sv.st=SS;if(SBASE>
   setTimeout(function(){if(surv&&state==="win"){var b=SBASE;loadStage();SBASE=b}},900)}
 function startDaily(){markDay();surv=false;var inf=dInfo();daily=true;DW=inf.w;DJ=inf.j;DD=inf.e.d;LV[NL]=inf.e.s;LN[NL]=inf.e.n;LCH[NL]="Today's special level. Beat your best score!";LHINT[NL]="Same level for everyone today";delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud();ac()}
 function restartLv(){if(surv)startSurvival();else if(lv>=NL)startDaily();else startLv(lv)}
-function resumeCP(){if(!cps)return;EV=EV.filter(function(e){return e[0]<=cps.T});FO=0;FZ=0;RU=0;CB=0;REC=REC.filter(function(t){return t<=cps.T});p={x:CPX,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};T=cps.T;got=cps.got.slice();fgd=cps.fgd.slice();pug=cps.pug.slice();bgg=cps.bgg.slice();parts=[];shake=0;flash=0;state="play";show(null);hs="";ac()}
+function resumeCP(){if(!cps||state!=="dead")return;EV=EV.filter(function(e){return e[0]<=cps.T});FO=0;FZ=0;RU=0;CB=0;REC=REC.filter(function(t){return t<=cps.T});p={x:CPX,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};T=cps.T;got=cps.got.slice();fgd=cps.fgd.slice();pug=cps.pug.slice();bgg=cps.bgg.slice();parts=[];shake=0;flash=0;state="play";show(null);hs="";ac()}
 function dailyRec(sc,w){var k=dInfo().key,c=D.dc;if(sc>(c.h[k]||0))c.h[k]=sc;if(sc>c.b)c.b=sc;
   if(w&&c.l!==k){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+"-"+(y.getMonth()<9?"0":"")+(y.getMonth()+1)+"-"+(y.getDate()<10?"0":"")+y.getDate();c.s=(c.l===yk)?c.s+1:1;c.l=k;c.w++}
   var ks=Object.keys(c.h).sort();while(ks.length>30){delete c.h[ks.shift()]}save()}
@@ -348,7 +357,7 @@ var ACH=[["first","First Escape","Complete any level",function(){return nW()>=1}
 ["skyw","Sky Walker","Play in dawn, day, dusk and night",function(){return Object.keys(D.meta.pa).length>=4}],
 ["pip3","Best Friend","Raise Pip to level 3",function(){return pLvl()>=3}],
 ["chest5","Treasure Hunter","Open 5 cosmic chests",function(){return D.meta.chest>=5}],
-["wager","High Roller","Win 3 wagers",function(){return D.meta.wg>=3}],
+["wager","Triple Star","Win 3 bonus goals",function(){return D.meta.wg>=3}],
 ["reg","Regular","Play on 7 different days",function(){return D.meta.days>=7}],
 ["daily","Daily Habit","Reach a 3-day Daily Challenge streak",function(){return D.dc.s>=3}]];
 function nW(){var c=0;for(var k in D.st.w)if(D.st.w[k])c++;return c}
@@ -362,7 +371,7 @@ function useRush(){if(state!=="play"||RU>0||EN<100)return false;RU=2.5;EN=0;if(!
 function flip(){if(state!=="play")return;if(inLK(p.x)){sfx("deny");return}
   comboHit();flipNote();flipCore();REC.push(Math.round(T*1000)/1000);burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip");buzz(12)}
 function rating(n){return n===3?"PERFECT":n===2?"GREAT":n===1?"GOOD":"CLEARED"}
-function die(){if(state!=="play")return;state="dead";if(SIM)return;ghostSave();dnaRun();D.dna.d++;var wl=wagLose();save();sfx("die");buzz([60,40,90]);shake=1;flash=.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
+function die(){if(state!=="play")return;state="dead";if(SIM)return;ghostSave();dnaRun();D.dna.d++;var wl=wagLose();save();sfx("die");buzz([60,40,90]);shake=CALM.matches?0:1;flash=CALM.matches?.15:.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
   var s=score();if(surv){if(s>D.sv.b){D.sv.b=s;save()}}else if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);
   setTimeout(function(){if(state==="dead"){var best=lv<NL?(D.b[lv]||0):dBest();$("osc").textContent=surv?"Survival: reached stage "+(SS+1)+"  •  Score "+s+"  •  Best "+D.sv.b+" (stage "+(D.sv.st+1)+")":"Score "+s+"  •  Cores "+cnt()+"/3  •  Gems "+bgc()+"/"+BG.length+"  •  Best "+best;$("osc").textContent+=wl;$("cp").style.display=cps&&!surv?"":"none";show("over")}},800)}
 function win(){if(state!=="play")return;state="win";if(SIM)return;if(surv){won=true;survWin();return}ghostSave();won=true;dnaRun();var ed=earnDust(cnt(),bgc(),cnt()===3),wm=wagWin(cnt());flash=.35;sfx("win");buzz([30,30,30]);var tm=T;
@@ -384,7 +393,7 @@ function mkMenu(){var t=total(),pc=Math.round(t/(NL*3)*100);$("tot").textContent
 var THM={};
 function thumb(n){if(THM[n])return THM[n];build(n);var c2=document.createElement("canvas");c2.width=96;c2.height=40;var c=c2.getContext("2d"),t=theme(n),g=c.createLinearGradient(0,0,0,40);g.addColorStop(0,t.top);g.addColorStop(.5,t.mid);g.addColorStop(1,t.bot);c.fillStyle=g;c.fillRect(0,0,96,40);
   TH=t;HAZ[0]=t.h[0];mini(c,0,0,96,40,-1,.28);return THM[n]=c2.toDataURL()}
-function wgTxt(){$("wgb").textContent="🎲 Wager: "+(STK[D.wgi]?STK[D.wgi]+" ✦":"off")+"  (have "+D.meta.dust+" ✦)"}
+function wgTxt(){$("wgb").textContent="🎯 Bonus goal: "+(STK[D.wgi]?STK[D.wgi]+" ✦":"off")+"  (have "+D.meta.dust+" ✦)"}
 $("wgb").addEventListener("click",function(){D.wgi=(D.wgi+1)%4;save();wgTxt();sfx("click")});
 function mkLv(){wgTxt();var g=$("lg");g.innerHTML="";var t0=theme(page*5);$("lh").textContent="World "+(page+1)+" · "+WN[page];
   $("lvls").style.background="linear-gradient(180deg,"+t0.top+","+t0.bot+")";
@@ -398,7 +407,8 @@ function mkDaily(){var inf=dInfo(),c=D.dc,days=Object.keys(c.h).sort().slice(-7)
   $("dd4").textContent="Today's best: "+(c.h[inf.key]||0)+"  •  Personal best: "+c.b;
   $("dd5").textContent=days.length?"Recent: "+days.map(function(k){return k.slice(5)+" "+c.h[k]}).join("  |  "):"Play today to start your streak!"}
 function shareDaily(){var inf=dInfo(),t="Gravity Flip Daily "+inf.key+" ("+inf.e.n+"): I scored "+dBest()+". Can you beat me?";
-  if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Copied!")},function(){})}}
+  shareT(t)}
+function shareT(t){if(APP)try{APP.share(t);return}catch(e){}if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Copied!")},function(){})}}
 function mkSk(){var g=$("sg"),t=total();g.innerHTML="";SK.forEach(function(k,n){var b=document.createElement("button"),ok=t>=k[3];b.className="cell"+(D.sk===n?" sel":"");
   b.innerHTML="<span class='sw' style='background:"+k[1]+";box-shadow:inset -8px 0 0 "+k[2]+"'></span><small>"+(ok?k[0]:"🔒 "+k[3]+" ◆")+"</small>";b.disabled=!ok;
   b.addEventListener("click",function(){D.sk=n;save();sfx("click");mkSk()});g.appendChild(b)});$("sk").textContent="Cores: "+t+"/"+(NL*3)+" — collect energy cores to unlock suits"}
@@ -1109,14 +1119,14 @@ $("bF").addEventListener("pointerdown",function(e){e.preventDefault();e.stopProp
 $("bR").addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();useRush()});
 cv.addEventListener("pointerdown",function(e){e.preventDefault();if(D.hand){var r=box(cv),x=((SIDE?e.clientY:e.clientX)-r.left)/r.width;if(D.hand===1&&x<.4)return;if(D.hand===2&&x>.6)return}flip()});
 window.addEventListener("keydown",function(e){if(e.code==="Space"||e.code==="ArrowUp"||e.code==="ArrowDown"){e.preventDefault();if(!e.repeat)flip()}else if(e.code==="KeyF"){useFreeze()}else if(e.code==="KeyE"){useRush()}else if(e.code==="Escape"||e.code==="KeyP"){state==="play"?doPause():resume()}});
-document.addEventListener("visibilitychange",function(){if(document.hidden)doPause()});window.addEventListener("pagehide",doPause);window.addEventListener("blur",doPause);
+document.addEventListener("visibilitychange",function(){if(document.hidden)doPause();hush(document.hidden)});window.addEventListener("pagehide",doPause);window.addEventListener("blur",doPause);
 $("play").addEventListener("click",function(){sfx("click");startLv(Math.min(D.u,NL)-1)});
 $("goL").addEventListener("click",function(){sfx("click");page=wOf(Math.min(D.u,NL)-1);mkLv();show("lvls")});
 $("goS").addEventListener("click",function(){sfx("click");mkSk();show("skins")});
 $("lp").addEventListener("click",function(){if(page>0){page--;mkLv();sfx("click")}});
 $("ln").addEventListener("click",function(){if(page<9){page++;mkLv();sfx("click")}});
 var setFrom="menu";
-var DF=["Easy","Normal","Hard"],HD=["Tap anywhere","Right side only","Left side only"],DN=["Slower game speed. Good for learning.","Standard speed. All levels were bot-tested here.","Faster game speed. Extra challenge."];
+var DF=["Easy","Normal","Hard"],HD=["Tap anywhere","Right side only","Left side only"],DN=["Slower game speed. Good for learning.","Standard speed. The way the game is meant to be played.","Faster game speed. Extra challenge."];
 var G3N=["Off","Low","High"];
 function setUI(){$("sG3").textContent="💎 3D graphics "+(R3.info().ok?(D.g3&&!R3.on()?"Off (phone too slow)":G3N[D.g3]):"not supported");$("sDf").textContent=DF[D.diff];$("sHd").textContent=HD[D.hand];$("sVo").value=Math.round(D.vol*100);$("sHp").textContent="📳 Vibration "+(D.hap?"on":"off");$("sGh").textContent="👻 Shadow "+(D.gh?"on":"off");$("sFm").textContent="🎶 Flip notes "+(D.fm?"on":"off");$("sSk").textContent="📳 Shake=Freeze "+(D.shk?"on":"off");$("sNote").textContent=DN[D.diff]}
 function openSet(from){setFrom=from;state=from==="pause"?"pause":"menu";setUI();tog();show("setg")}
@@ -1136,6 +1146,16 @@ $("sSk").addEventListener("click",function(){D.shk=D.shk?0:1;save();setUI();sfx(
 $("sGh").addEventListener("click",function(){D.gh=D.gh?0:1;save();setUI();sfx("click")});
 $("sHp").addEventListener("click",function(){D.hap=D.hap?0:1;save();setUI();buzz(40)});
 $("sVo").addEventListener("input",function(){D.vol=this.value/100;save();sfx("star")});
+function about(){info("About & privacy","<p><b>Gravity Flip: Escape Planet Zyra</b> • version "+GV+"</p><p>No ads. No purchases. No account.</p><p class='sm'>Your progress is saved on this device only. The game does not collect or send any information about you. Sharing a score only happens when you press Share.</p>",[],function(){openSet(setFrom)})}
+function askErase(){info("Erase all progress?","<p>You have "+total()+" cores and "+nW()+" finished levels.</p><p class='sm'>This also removes suits, awards, Pip and stardust. It cannot be undone.</p>",[["Yes, erase everything",function(){try{localStorage.removeItem("gflip2");localStorage.removeItem("gflip2_bak")}catch(e){}if(APP)try{APP.save("")}catch(e){}save=function(){};location.reload()}]],function(){openSet(setFrom)})}
+$("sAb").addEventListener("click",function(){sfx("click");about()});$("sRs").addEventListener("click",function(){sfx("click");askErase()});
+/* the phone's Back button. Returns false on the main menu, so the app can close */
+window.GFback=function(){
+  if(state==="play"){doPause();return true}
+  var o=document.querySelector(".scr.on"),i=o?o.id:"menu";if(i==="menu")return false;
+  var b={pause:"pm",over:"m1",win:"m2",setg:"sBk",ach:"aBk",cinfo:"ciBk"}[i];b=b?$(b):o.querySelector(".back");if(b)b.click();return true};
+/* if something unexpected breaks, step down instead of freezing: first 3D off, then back to the menu */
+var ERR=0;window.addEventListener("error",function(e){if(!e||!e.message)return;ERR++;if(ERR===3&&D.g3){D.g3=0;R3.reset()}if(ERR===40&&state==="play")menu()});
 all(".back").forEach(function(b){b.addEventListener("click",function(){sfx("click");menu()})});
 $("pz").addEventListener("click",doPause);
 $("res").addEventListener("click",resume);
@@ -1168,7 +1188,7 @@ function wxToday(){var d=dInfo().day;return(((d*13+5)%11)+11)%5}
 function skyPhase(){var h=new Date().getHours();return h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night"}
 var PHN={dawn:"🌅 Dawn",day:"☀ Day",dusk:"🌇 Dusk",night:"🌌 Night"};
 function metaDefaults(){var m=D.meta;if(!m||typeof m!=="object")m=D.meta={};m.dust=Math.max(0,+m.dust||0);m.days=+m.days||0;m.last=m.last||"";m.ph=m.ph&&typeof m.ph==="object"?m.ph:{};m.pa=m.pa&&typeof m.pa==="object"?m.pa:{};m.chest=+m.chest||0;m.wins=+m.wins||0;m.wg=+m.wg||0;m.read=+m.read||0;
-  if(!D.pip||typeof D.pip!=="object")D.pip={};D.pip.xp=+D.pip.xp||0;D.pip.mood=isNaN(+D.pip.mood)||D.pip.mood===undefined?70:+D.pip.mood;D.pip.t=+D.pip.t||nowD();D.pip.pet=+D.pip.pet||0;
+  if(!D.pip||typeof D.pip!=="object")D.pip={};D.pip.xp=Math.max(0,Math.min(1e6,+D.pip.xp||0));D.pip.mood=isNaN(+D.pip.mood)||D.pip.mood===undefined?70:Math.max(0,Math.min(100,+D.pip.mood));D.pip.t=+D.pip.t||nowD();D.pip.pet=+D.pip.pet||0;
   if(!D.chest||typeof D.chest!=="object")D.chest={n:0};D.chest.n=+D.chest.n||0;
   if(!D.inv||typeof D.inv!=="object")D.inv={};D.inv.boost=+D.inv.boost||0;
   if(!D.dna||typeof D.dna!=="object")D.dna={};D.dna.fl=+D.dna.fl||0;D.dna.t=+D.dna.t||0;D.dna.runs=+D.dna.runs||0;D.dna.d=+D.dna.d||0;D.dna.iv=Array.isArray(D.dna.iv)?D.dna.iv.slice(-80):[];
@@ -1211,9 +1231,9 @@ function flipNote(){if(!D.fm||!D.snd||SIM)return;var base=[262,247,220,233,196,2
 /* shake to freeze */
 var shT=0;window.addEventListener("devicemotion",function(e){if(!D.shk||state!=="play")return;var a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;var m=Math.sqrt((a.x||0)*(a.x||0)+(a.y||0)*(a.y||0)+(a.z||0)*(a.z||0));var now=nowD();if(m>26&&now-shT>1200){shT=now;useFreeze()}});
 /* wager */
-function wagStart(){if(wag){dust(wag);wag=0}var st=STK[D.wgi];if(st>0&&!surv&&lv<NL){if(D.meta.dust>=st){dust(-st);wag=st;save();toast("WAGER "+st+" ✦ — get all 3 cores to triple it")}else toast("Not enough stardust for the wager")}}
-function wagWin(n){if(!wag)return"";var s=wag;wag=0;if(n===3){dust(s*3);D.meta.wg++;save();checkAch();return"Wager won! +"+(s*2)+" ✦"}dust(s);save();return"Wager returned"}
-function wagLose(){if(!wag)return"";var s=wag;wag=0;save();return"  •  Wager lost (-"+s+" ✦)"}
+function wagStart(){if(wag){dust(wag);wag=0}var st=STK[D.wgi];if(st>0&&!surv&&lv<NL){if(D.meta.dust>=st){dust(-st);wag=st;save();toast("BONUS GOAL: get all 3 cores for "+(st*3)+" ✦")}else toast("Not enough stardust for the bonus goal")}}
+function wagWin(n){if(!wag)return"";var s=wag;wag=0;if(n===3){dust(s*3);D.meta.wg++;save();checkAch();return"Bonus goal done! +"+(s*2)+" ✦"}dust(s);save();return"Stardust returned"}
+function wagLose(){if(!wag)return"";var s=wag;wag=0;save();return"  •  Bonus goal missed (-"+s+" ✦)"}
 function earnDust(n,gems,won3){var a=n*10+gems*3+(won3?5:0);if(WX===0)a=Math.round(a*1.25);var ph=skyPhase(),k=dInfo().key,msg="";if(D.meta.ph[ph]!==k){D.meta.ph[ph]=k;a+=15;msg=" (+15 "+PHN[ph]+" bonus)"}D.meta.pa[ph]=1;dust(a);D.meta.wins++;setMood(pMood()+3);D.pip.xp+=n*2+3;save();return{a:a,msg:msg}}
 /* Cosmos screens */
 var ciUp=null;
@@ -1229,7 +1249,7 @@ function openSig(){var n=sigCount(),h="";for(var i=n-1;i>=0;i--)h+="<div class='
   info("📡 Distress signals","<div id='sgl'>"+h+"</div><p class='sm'>"+(n<SIGS.length?"A new signal arrives for every new day you play (next: after midnight, in "+untilMidnight()+") and for every 15 cores.":"You have heard every signal. The crew is safe!")+"</p>",[],openCosmos)}
 function openChest(){chestFix();var rd=chestReady();info("🎁 Cosmic chest","<p style='font-size:2.4em;margin:0'>"+(rd?"🎁":"🔒")+"</p><p>"+(rd?"Your chest is ready!":"Opens in "+chestWait())+"</p><p class='sm'>A free chest every 8 hours: stardust, Rush Boosts, Pip treats, or a jackpot.<br>Rush Boosts in bag: "+D.inv.boost+"</p><p id='cmsg'><b></b></p>",[["Open chest",function(){var r=chestOpen();if(r){$("cmsg").innerHTML="<b>"+r+"</b>";sfx("win");buzz([30,30,30]);setTimeout(openChest,2200)}},!rd]],openCosmos)}
 function openDna(){var d=dnaInfo();info("🧬 Gravity DNA","<p style='font-size:1.6em;margin:0'><b>"+(d.runs?d.title:"Not enough data yet")+"</b></p><p class='sm'>"+(d.runs?d.txt:"Play a few runs and your flip style will appear here.")+"</p><p>Speed "+d.fps.toFixed(2)+" flips/s</p>"+bar(Math.min(100,d.fps/3*100),"#ff8ae8")+"<p>Rhythm "+Math.round(d.rh*100)+"%</p>"+bar(d.rh*100,"#7df0ff")+"<p>Survival "+d.sur+"%</p>"+bar(d.sur,"#ffd34d"),
-  [["Share",function(){var t="My Gravity DNA: "+d.title+" — "+d.fps.toFixed(1)+" flips/s, rhythm "+Math.round(d.rh*100)+"%. Gravity Flip: Escape Planet Zyra";if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t);toast("Copied!")}}]],openCosmos)}
+  [["Share",function(){var t="My Gravity DNA: "+d.title+" — "+d.fps.toFixed(1)+" flips/s, rhythm "+Math.round(d.rh*100)+"%. Gravity Flip: Escape Planet Zyra";shareT(t)}]],openCosmos)}
 function done(i){return !!(D.st.w[i]||i<D.u-1)}
 function openChart(){var tl=0;for(var i=0;i<NL;i++)if(done(i))tl++;
   info("✨ Star chart","<canvas id='cvc' width='640' height='250' style='width:min(calc(var(--vw)*94),640px);max-height:calc(var(--vh)*58)'></canvas><p class='sm'>"+tl+"/50 stars lit • gold ring = secret crystal found ("+nSec()+")</p>",[],openCosmos,function(){var c=$("cvc").getContext("2d");c.fillStyle="rgba(8,6,30,.7)";c.fillRect(0,0,640,250);
@@ -1240,7 +1260,7 @@ function openChart(){var tl=0;for(var i=0;i<NL;i++)if(done(i))tl++;
 
 mkMenu();reset();
 /* ---- test hooks (used only by the automatic level checker) ---- */
-window.__GF={r3:R3,
+if(window.GF_TEST)window.__GF={r3:R3,
   start:function(n){SIM=true;lv=n;build(n);reset();state="play";return END},
   geom:function(){return{end:END,st:ST,bg:BG,fl:FL,ce:CE,r:R}},
   setDaily:function(str,dd){LV[NL+1]=str;DD=dd},

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The player's own Google backup and phone-to-phone copy hold only the saved progress -->
+<data-extraction-rules>
+    <cloud-backup><include domain="sharedpref" path="save.xml" /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="save.xml" /></device-transfer>
+</data-extraction-rules>

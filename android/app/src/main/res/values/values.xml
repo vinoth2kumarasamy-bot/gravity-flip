@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Escape Zyra</string>
+    <string name="no_webview">This game needs \"Android System WebView\". Please update or switch it on in the Play Store, then open the game again.</string>
+    <color name="space">#0E0A28</color>
+    <style name="Game" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/space</item>
+        <item name="android:colorPrimary">@color/space</item>
+        <item name="android:colorAccent">#FF8A3D</item>
+    </style>
+</resources>
