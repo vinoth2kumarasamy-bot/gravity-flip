@@ -722,11 +722,11 @@ var R3=(function(){
   /* phones that cannot keep up get a lower 3D resolution, then the classic 2D look */
   var crawl=0;
   /* too slow for 3D: first a smaller picture, then the classic look. Very slow frames (over 0.12 s) for about a second switch at once,
-     and the choice is saved, so a weak phone is not slow again next time. Settings can turn 3D back on. */
-  function classic(){drop=true;D.g3=0;save();toastS="Classic graphics for smooth play";toastT=2.5}
+     and that choice is saved, so a very weak phone is not slow again next time. A steady 30 a second (battery saver) keeps 3D. */
+  function classic(keep){drop=true;if(keep){D.g3=0;save()}toastS="Classic graphics for smooth play";toastT=2.5}
   function pace(ts){var d=ts-lastT;lastT=ts;if(lock||!on()||document.hidden||d<=0||d>4000)return;
-    if(d>120){if(++crawl>=8){crawl=0;classic();return}}else if(d<60)crawl=0;
-    d=Math.min(d,250);if(d>26)slow+=d;else slow=Math.max(0,slow-d*.7);if(slow>2200){slow=0;if(tier<2)tier++;else classic()}}
+    if(d>120){if(++crawl>=8){crawl=0;classic(true);return}}else if(d<60)crawl=0;
+    d=Math.min(d,250);if(d>(tier<2?26:40))slow+=d;else slow=Math.max(0,slow-d*.7);if(slow>2200){slow=0;if(tier<2)tier++;else classic()}}
   return{init:init,on:on,render:render,actors:actors,put:put,off:function(){AC=0},pace:pace,seg:function(f,a,b){segs[f?0:1].push([a,b])},begin:function(x,y){segs=[[],[]];sx=x;sy=y},reset:function(){tier=0;slow=0;drop=false},info:function(){return{lights:LNo,ok:ok,why:why,tier:tier,drop:drop,w:g3.width,h:g3.height,inst:R3I,err:gl?gl.getError():-1}},lock:function(v){lock=v},cv:g3}
 })();
 /* ---- drawing (alien planet Zyra) ---- */
