@@ -72,3 +72,9 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 ### v3.3.1
 - Phone held upright or rotation locked: the game now turns itself sideways instead of asking you to rotate. Recovers if the page opens before it has a size.
 - Tested in desktop Chrome with phone emulation (upright, sideways, zero-size start): menus, level start and tap-to-flip.
+
+### v3.4.0 - Online backend (branch `backend/secure-online`, not deployed)
+- New `server/`: accounts, cloud save, leaderboards, friends, admin page. The server replays every run with the real game physics and works out the score itself. See `docs/`.
+- The game file still works alone and offline. The Online button appears only when the game is opened from the game server.
+- Fixed: a damaged save could stop the level screen from opening. Test tools are no longer open in the released game.
+- Results and what was not tested: `docs/TEST_REPORT.md`.

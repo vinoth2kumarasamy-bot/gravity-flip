@@ -1,0 +1,23 @@
+{
+  "name": "gravity-flip-server",
+  "version": "3.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "migrate": "node scripts/migrate.js",
+    "admin": "node scripts/create-admin.js",
+    "test": "bash scripts/with-test-db.sh node --test --test-concurrency=1 'test/*.test.js'",
+    "e2e": "bash scripts/with-test-db.sh python3 test/e2e/browser.py",
+    "e2e:admin": "bash scripts/with-test-db.sh python3 test/e2e/admin.py",
+    "load": "bash scripts/with-test-db.sh node load/load.js",
+    "gate": "node scripts/gate.js"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1"
+  }
+}

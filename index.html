@@ -104,12 +104,17 @@ function all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var D={v:2,u:1,s:[],b:[],sk:0,snd:1,mus:1,vol:.8,hap:1,hand:0,diff:1,gh:1,sh:{},ach:{},sec:{},sv:{b:0,st:0},st:{fz:0,ru:0,gm:0,w:{}},dc:{b:0,s:0,l:"",h:{},w:0}};
 function readSave(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&typeof o==="object"?o:null}catch(e){return null}}
 var sv=readSave("gflip2")||readSave("gflip2_bak");
-if(sv)for(var k0 in sv)D[k0]=sv[k0];
+if(sv)Object.keys(sv).forEach(function(k){if(k!=="__proto__"&&Object.prototype.hasOwnProperty.call(D,k)||/^(meta|pip|chest|inv|dna|g3|fm|shk|wgi)$/.test(k))D[k]=sv[k]});
 /* safe recovery: force every value back into a valid range */
-D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
+function fixD(){D.v=2;D.u=Math.max(1,Math.min(50,+D.u||1));if(!Array.isArray(D.s))D.s=[];if(!Array.isArray(D.b))D.b=[];
 D.sk=Math.max(0,+D.sk||0);D.vol=Math.max(0,Math.min(1,isNaN(+D.vol)?.8:+D.vol));D.hap=D.hap?1:0;D.hand=[0,1,2].indexOf(+D.hand)<0?0:+D.hand;if(!D.sh||typeof D.sh!=="object")D.sh={};D.gh=D.gh===0?0:1;["ach","sec"].forEach(function(k){if(!D[k]||typeof D[k]!=="object")D[k]={}});if(!D.sv||typeof D.sv!=="object")D.sv={};D.sv.b=+D.sv.b||0;D.sv.st=+D.sv.st||0;if(!D.st||typeof D.st!=="object")D.st={};D.st.fz=+D.st.fz||0;D.st.ru=+D.st.ru||0;D.st.gm=+D.st.gm||0;if(!D.st.w||typeof D.st.w!=="object")D.st.w={};D.diff=[0,1,2].indexOf(+D.diff)<0?1:+D.diff;
-D.dc=D.dc||{};D.dc.h=D.dc.h||{};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=D.dc.l||"";D.dc.w=D.dc.w||0;
-function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}}
+D.dc=D.dc||{};D.dc.h=D.dc.h||{};D.dc.b=D.dc.b||0;D.dc.s=D.dc.s||0;D.dc.l=typeof D.dc.l==="string"?D.dc.l.slice(0,10):"";D.dc.w=+D.dc.w||0;D.dc.b=+D.dc.b||0;D.dc.s=+D.dc.s||0;D.u=Math.floor(D.u);D.sk=Math.floor(D.sk);
+  /* levels: 0-3 cores and a sane best score, whatever the file says */
+  var i,q=[],b=[];for(i=0;i<50;i++){q[i]=Math.max(0,Math.min(3,Math.floor(+D.s[i]||0)));b[i]=Math.max(0,Math.min(1e6,Math.floor(+D.b[i]||0)))}D.s=q;D.b=b;
+  Object.keys(D.dc.h).forEach(function(k){var v=+D.dc.h[k];if(!/^\d{4}-\d\d-\d\d$/.test(k)||!(v>=0))delete D.dc.h[k];else D.dc.h[k]=Math.floor(v)});
+  Object.keys(D.sh).forEach(function(k){var g=D.sh[k];if(!g||!Array.isArray(g.f)||g.z&&!Array.isArray(g.z))delete D.sh[k]})}
+fixD();
+function save(){try{var j=JSON.stringify(D);localStorage.setItem("gflip2",j);localStorage.setItem("gflip2_bak",j)}catch(e){}if(typeof emit==="function"&&HK)emit("save")}
 function buzz(n){if(D.hap&&!SIM&&navigator.vibrate){try{navigator.vibrate(n)}catch(e){}}}
 function total(){var t=0;for(var i=0;i<NL;i++)t+=D.s[i]||0;return t}
 // name, suit colour, dark accent, cores needed, trail colour, visor colour
@@ -300,6 +305,13 @@ window.addEventListener("resize",resize);window.addEventListener("orientationcha
 /* ---- flow ---- */
 /* ---- Shadow Astronaut: replays your furthest earlier run as a ghost ---- */
 var REC=[],GH=null,GB=false;
+/* run log for online play: TK counts physics steps, LOG holds [step, action]. The server replays it with this same code.
+   actions: 1 flip, 2 freeze, 3 rush, 4 continue from checkpoint */
+var GV="3.4.0",TK=0,LOG=[],RCF=null,RPK=null,HK={};
+function emit(n,a){(HK[n]||[]).forEach(function(f){try{f(a)}catch(e){}})}
+function runNew(k,boost){TK=0;LOG=[];RCF={k:k,diff:D.diff,day:dInfo().key,boost:boost?1:0,pr:PIPR,pe:PIPE,pw:PIPW};RPK={wx:WX,pr:PIPR,pe:PIPE,pw:PIPW};if(!RPL)emit("start",RCF)}
+function runEnd(){if(RCF&&!RPL)emit("end",{cfg:RCF,n:TK,ev:LOG.slice(),score:score(),won:state==="win",cp:!!cps&&!surv})}
+var RPL=false;
 function gkey(){return lv<NL?"L"+lv:"D"+dInfo().key}
 function ghostBuild(){GH=null;if(!D.gh||surv||lv<5)return;var r=D.sh[gkey()];if(!r||!r.f)return;
   GB=true;SIM=true;var f=r.f,z=r.z||[],zi=0,fi=0,n=0,tr=[];
@@ -315,17 +327,17 @@ function drawGhost(){if(!GH||state!=="play"&&state!=="pause")return;var i=Math.f
   cx.fillStyle="rgba(20,10,60,.8)";cx.beginPath();cx.arc(sx+4,g[1]-g[2]*3,6,0,6.283);cx.fill();
   cx.globalAlpha=.8;cx.fillStyle="#e6dcff";cx.font="700 9px sans-serif";cx.textAlign="center";cx.fillText("SHADOW",sx,g[1]+(g[2]>0?-24:30));cx.restore()}
 function reset(){p={x:0,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};got=[false,false,false];fgd=FG.map(function(){return false});pug=PU.map(function(){return false});bgg=BG.map(function(){return false});cps=null;T=0;parts=[];trail=0;won=false;shake=0;flash=0;dkA=0;hs="";hp=-1;sg=false;REC=[];EV=[];FO=0;FZ=0;FC=0;EN=0;RU=0;CB=0;CT=0;BON=0;metaStart();if(!SIM&&!GB)ghostBuild()}
-function startLv(n){surv=false;daily=false;lv=n;markDay();if(wag){dust(wag);wag=0}build(n);reset();state="play";if(D.inv.boost>0){D.inv.boost--;EN=100;save();toast("RUSH BOOST ready!")}wagStart();show(null);hud();ac()}
+function startLv(n){surv=false;daily=false;RPK=null;lv=n;markDay();if(wag){dust(wag);wag=0}build(n);reset();state="play";var bo=D.inv.boost>0;if(bo){D.inv.boost--;EN=100;save();toast("RUSH BOOST ready!")}runNew("L"+n,bo);wagStart();show(null);hud();ac()}
 function dInfo(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),key=y+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd,day=Math.floor(Date.UTC(y,m-1,dd)/864e5),e=DL[((day%DL.length)+DL.length)%DL.length];return{key:key,day:day,e:e,w:((day*7+3)%10+10)%10,j:((day%5)+5)%5}}
 function dBest(){return D.dc.h[dInfo().key]||0}
 var surv=false,SS=0,SBASE=0,SORD=DL.slice().sort(function(a,b){return a.d-b.d});
 function loadStage(){var e=SORD[SS%SORD.length];daily=true;DW=(SS*3+1)%10;DJ=(SS*2)%5;DD=e.d;LV[NL]=e.s;LN[NL]=e.n;LCH[NL]="Survive! One life. Each stage is harder.";LHINT[NL]="Stage "+(SS+1);delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud()}
-function startSurvival(){markDay();surv=true;SS=0;SBASE=0;loadStage();ac()}
+function startSurvival(){markDay();surv=true;SS=0;SBASE=0;RPK=null;loadStage();runNew("S",false);ac()}
 function survWin(){dust(8);SBASE=score();SS++;if(SS>D.sv.st)D.sv.st=SS;if(SBASE>D.sv.b)D.sv.b=SBASE;save();checkAch();sfx("win");buzz([30,30,30]);toast("STAGE "+(SS+1)+" →");flash=.35;burst(END,200,40,["#7dffd2","#ffd34d","#ffffff"],360);
   setTimeout(function(){if(surv&&state==="win"){var b=SBASE;loadStage();SBASE=b}},900)}
-function startDaily(){markDay();surv=false;var inf=dInfo();daily=true;DW=inf.w;DJ=inf.j;DD=inf.e.d;LV[NL]=inf.e.s;LN[NL]=inf.e.n;LCH[NL]="Today's special level. Beat your best score!";LHINT[NL]="Same level for everyone today";delete THC[NL];lv=NL;build(NL);reset();state="play";show(null);hud();ac()}
+function startDaily(){markDay();surv=false;RPK=null;var inf=dInfo();daily=true;DW=inf.w;DJ=inf.j;DD=inf.e.d;LV[NL]=inf.e.s;LN[NL]=inf.e.n;LCH[NL]="Today's special level. Beat your best score!";LHINT[NL]="Same level for everyone today";delete THC[NL];lv=NL;build(NL);reset();state="play";runNew("D"+inf.key,false);show(null);hud();ac()}
 function restartLv(){if(surv)startSurvival();else if(lv>=NL)startDaily();else startLv(lv)}
-function resumeCP(){if(!cps)return;EV=EV.filter(function(e){return e[0]<=cps.T});FO=0;FZ=0;RU=0;CB=0;REC=REC.filter(function(t){return t<=cps.T});p={x:CPX,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};T=cps.T;got=cps.got.slice();fgd=cps.fgd.slice();pug=cps.pug.slice();bgg=cps.bgg.slice();parts=[];shake=0;flash=0;state="play";show(null);hs="";ac()}
+function resumeCP(){if(!cps||state!=="dead")return;LOG.push([TK,4]);if(!RPL)emit("resume");EV=EV.filter(function(e){return e[0]<=cps.T});FO=0;FZ=0;RU=0;CB=0;REC=REC.filter(function(t){return t<=cps.T});p={x:CPX,y:FL-R,vy:0,g:1,on:true,rot:0,run:0,sl:0,mg:0};T=cps.T;got=cps.got.slice();fgd=cps.fgd.slice();pug=cps.pug.slice();bgg=cps.bgg.slice();parts=[];shake=0;flash=0;state="play";show(null);hs="";ac()}
 function dailyRec(sc,w){var k=dInfo().key,c=D.dc;if(sc>(c.h[k]||0))c.h[k]=sc;if(sc>c.b)c.b=sc;
   if(w&&c.l!==k){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+"-"+(y.getMonth()<9?"0":"")+(y.getMonth()+1)+"-"+(y.getDate()<10?"0":"")+y.getDate();c.s=(c.l===yk)?c.s+1:1;c.l=k;c.w++}
   var ks=Object.keys(c.h).sort();while(ks.length>30){delete c.h[ks.shift()]}save()}
@@ -357,18 +369,18 @@ function checkAch(){if(SIM)return;ACH.forEach(function(a){if(!D.ach[a[0]]&&a[3](
 function mkAch(){var h="",n=0;ACH.forEach(function(a){var on=!!D.ach[a[0]];if(on)n++;h+="<div class='ar"+(on?" on":"")+"'><b>"+(on?"🏆":"🔒")+"</b><span><u>"+a[1]+"</u><em>"+a[2]+"</em></span></div>"});
   $("ag").innerHTML=h;$("ah").textContent="Achievements "+n+"/"+ACH.length+"  •  Secrets "+nSec()+"/"+NL}
 function secFound(){D.sec=D.sec||{};if(!D.sec[lv]){D.sec[lv]=1;save();toast("SECRET CRYSTAL FOUND!");sfx("power");flash=.4;buzz([30,30,60]);checkAch()}}
-function useFreeze(){if(state!=="play"||FZ>0||FC>0)return false;FZ=2.2;if(!SIM){D.st.fz++;save();checkAch();EV.push([Math.round(T*1000)/1000,"f"]);sfx("gate");flash=.25;buzz(30);toast("TIME FREEZE")}return true}
-function useRush(){if(state!=="play"||RU>0||EN<100)return false;RU=2.5;EN=0;if(!SIM){D.st.ru++;save();checkAch();EV.push([Math.round(T*1000)/1000,"r"]);sfx("power");flash=.25;buzz(30);toast("ENERGY RUSH")}return true}
+function useFreeze(){if(state!=="play"||FZ>0||FC>0)return false;FZ=2.2;if(!SIM){LOG.push([TK,2]);D.st.fz++;save();checkAch();EV.push([Math.round(T*1000)/1000,"f"]);sfx("gate");flash=.25;buzz(30);toast("TIME FREEZE")}return true}
+function useRush(){if(state!=="play"||RU>0||EN<100)return false;RU=2.5;EN=0;if(!SIM){LOG.push([TK,3]);D.st.ru++;save();checkAch();EV.push([Math.round(T*1000)/1000,"r"]);sfx("power");flash=.25;buzz(30);toast("ENERGY RUSH")}return true}
 function flip(){if(state!=="play")return;if(inLK(p.x)){sfx("deny");return}
-  comboHit();flipNote();flipCore();REC.push(Math.round(T*1000)/1000);burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip");buzz(12)}
+  LOG.push([TK,1]);comboHit();flipNote();flipCore();REC.push(Math.round(T*1000)/1000);burst(PX,p.y,8,[SK[D.sk][4],"#ffffff"],120);sfx("flip");buzz(12)}
 function rating(n){return n===3?"PERFECT":n===2?"GREAT":n===1?"GOOD":"CLEARED"}
 function die(){if(state!=="play")return;state="dead";if(SIM)return;ghostSave();dnaRun();D.dna.d++;var wl=wagLose();save();sfx("die");buzz([60,40,90]);shake=1;flash=.55;burst(p.x,p.y,46,["#ff4a3d","#ffd34d","#ffffff","#ff8a3d"],320);
-  var s=score();if(surv){if(s>D.sv.b){D.sv.b=s;save()}}else if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);
+  var s=score();if(surv){if(s>D.sv.b){D.sv.b=s;save()}}else if(lv<NL){if(s>(D.b[lv]||0)){D.b[lv]=s;save()}}else dailyRec(s,false);runEnd();
   setTimeout(function(){if(state==="dead"){var best=lv<NL?(D.b[lv]||0):dBest();$("osc").textContent=surv?"Survival: reached stage "+(SS+1)+"  •  Score "+s+"  •  Best "+D.sv.b+" (stage "+(D.sv.st+1)+")":"Score "+s+"  •  Cores "+cnt()+"/3  •  Gems "+bgc()+"/"+BG.length+"  •  Best "+best;$("osc").textContent+=wl;$("cp").style.display=cps&&!surv?"":"none";show("over")}},800)}
 function win(){if(state!=="play")return;state="win";if(SIM)return;if(surv){won=true;survWin();return}ghostSave();won=true;dnaRun();var ed=earnDust(cnt(),bgc(),cnt()===3),wm=wagWin(cnt());flash=.35;sfx("win");buzz([30,30,30]);var tm=T;
   burst(END,200,70,["#7dffd2","#ffd34d","#ff8a3d","#ffffff"],360);burst(END,200,50,["#ff8ae8","#7df0ff","#ffffff"],520);
   var before=total(),s=score(),n=cnt(),nw=[],isd=lv>=NL;
-  if(!isd){D.st.w[lv]=1;if(n>(D.s[lv]||0))D.s[lv]=n;if(s>(D.b[lv]||0))D.b[lv]=s;D.u=Math.max(D.u,Math.min(NL,lv+2));save();nw=SK.filter(function(k){return k[3]>before&&k[3]<=total()})}else dailyRec(s,true);
+  if(!isd){D.st.w[lv]=1;if(n>(D.s[lv]||0))D.s[lv]=n;if(s>(D.b[lv]||0))D.b[lv]=s;D.u=Math.max(D.u,Math.min(NL,lv+2));save();nw=SK.filter(function(k){return k[3]>before&&k[3]<=total()})}else dailyRec(s,true);runEnd();
   checkAch();
   setTimeout(function(){if(state!=="win")return;var last=lv===NL-1;
     $("wt").textContent=isd?"Daily complete!":last?"You escaped Zyra!":(lv%5===4?"World cleared!":"Beacon charged!");
@@ -411,7 +423,7 @@ function update(dt){
   if(!SIM){for(var k=parts.length-1;k>=0;k--){var q=parts[k];q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;if(q.l<=0)parts.splice(k,1)}
     if(shake>0)shake=Math.max(0,shake-dt*2.2);if(flash>0)flash=Math.max(0,flash-dt*2.5)}
   if(state!=="play")return;
-  T+=dt;if(p.sl>0)p.sl-=dt;if(p.mg>0)p.mg-=dt;
+  T+=dt;if(!SIM)TK++;if(p.sl>0)p.sl-=dt;if(p.mg>0)p.mg-=dt;
   if(FZ>0){FZ-=dt;FO+=dt;if(FZ<=0){FZ=0;FC=FCD}}else if(FC>0)FC-=dt;
   if(RU>0){RU-=dt;BON+=dt*60;if(RU<=0)RU=0}
   if(CB>0&&T-CT>CWIN)CB=0;
@@ -1157,7 +1169,7 @@ requestAnimationFrame(loop);
 
 /* ---- COSMOS: return-play layer (sky, weather, Pip, DNA, signals, chest, music, shake, chart, wager) ---- */
 var WXN=[["🌙","Calm Sky","Stardust +25% today"],["☄","Meteor Shower","Gems give +50 bonus points"],["☀","Solar Flare","Energy fills 60% faster"],["⚡","Ion Storm","Longer combos, double combo points"],["🌊","Gravity Tide","Time Freeze recharges in 6 s"]];
-var WX=0,WXE=1,FCD=11,CWIN=1.8,PIPR=0,PIPE=0,wag=0,STK=[0,10,25,50];
+var WX=0,WXE=1,FCD=11,CWIN=1.8,PIPW=0,PIPR=0,PIPE=0,wag=0,STK=[0,10,25,50];
 function nowD(){return Date.now()}
 function wxToday(){var d=dInfo().day;return(((d*13+5)%11)+11)%5}
 function skyPhase(){var h=new Date().getHours();return h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night"}
@@ -1177,8 +1189,8 @@ function pMood(){var m=D.pip.mood-(nowD()-D.pip.t)/3600000*4;return Math.max(0,M
 function setMood(v){D.pip.mood=Math.max(0,Math.min(100,v));D.pip.t=nowD()}
 function pLvl(){return 1+Math.floor(Math.sqrt(D.pip.xp/6))}
 function pFace(m){return m>=65?"😊":m>=30?"😐":"😢"}
-function pipPerks(){PIPR=0;PIPE=0;var m=pMood(),L=pLvl(),w=0;if(m>=30){if(L>=2)PIPR=8;if(L>=4)PIPE=25;if(L>=6)w=.4}CWIN=1.8+w+(WX===3?.8:0)}
-function metaStart(){if(SIM&&!GB){WX=0;WXE=1;FCD=11;CWIN=1.8;PIPR=0;PIPE=0;return}WX=wxToday();WXE=WX===2?1.6:1;FCD=WX===4?6:11;pipPerks();EN=Math.max(EN,PIPE)}
+function pipPerks(){PIPR=0;PIPE=0;var m=pMood(),L=pLvl(),w=0;if(m>=30){if(L>=2)PIPR=8;if(L>=4)PIPE=25;if(L>=6)w=.4}PIPW=w;CWIN=1.8+w+(WX===3?.8:0)}
+function metaStart(){if(SIM&&!GB){WX=0;WXE=1;FCD=11;CWIN=1.8;PIPR=0;PIPE=0;return}WX=RPK?RPK.wx:wxToday();WXE=WX===2?1.6:1;FCD=WX===4?6:11;if(RPK){PIPR=RPK.pr;PIPE=RPK.pe;PIPW=RPK.pw;CWIN=1.8+PIPW+(WX===3?.8:0)}else pipPerks();EN=Math.max(EN,PIPE)}
 function enG(n){EN=Math.min(100,EN+n*WXE)}
 /* Gravity DNA */
 function dnaRun(){if(SIM||surv)return;var f=REC.length,t=Math.max(T,.5);D.dna.fl+=f;D.dna.t+=t;D.dna.runs++;for(var i=1;i<REC.length;i++){D.dna.iv.push(Math.round((REC[i]-REC[i-1])*100)/100)}D.dna.iv=D.dna.iv.slice(-80)}
@@ -1235,7 +1247,23 @@ function openChart(){var tl=0;for(var i=0;i<NL;i++)if(done(i))tl++;
 
 mkMenu();reset();
 /* ---- test hooks (used only by the automatic level checker) ---- */
-window.__GF={r3:R3,
+/* small bridge used by online.js, which only the game server adds to the page */
+window.GFB={v:GV,on:function(n,f){(HK[n]=HK[n]||[]).push(f)},info:info,toast:toast,menu:menu,data:function(){return JSON.parse(JSON.stringify(D))},
+  load:function(o){var k=["u","s","b","sk","sh","ach","sec","sv","st","dc","meta","pip","chest","inv","dna"];k.forEach(function(x){if(o&&o[x]!==undefined)D[x]=JSON.parse(JSON.stringify(o[x]))});fixD();metaDefaults();save();if(state==="menu")mkMenu()},
+  names:function(){return LN.slice(0,NL)},state:function(){return state},
+  /* replays one run with the real physics. Used by the server, never by the page */
+  replay:function(c,ev,n){RPL=true;SIM=false;D.gh=0;D.sh={};D.wgi=0;D.meta.dust=0;D.snd=0;D.diff=c.diff;D.inv.boost=c.boost?1:0;RPK=null;
+    var P=pipPerks;pipPerks=function(){PIPR=c.pr;PIPE=c.pe;PIPW=c.pw;CWIN=1.8+c.pw+(WX===3?.8:0)};
+    try{var e=0,bad="";if(c.k==="S")startSurvival();else if(c.k.charAt(0)==="D")startDaily();else startLv(+c.k.slice(1));
+      for(;;){
+        if(state==="win"&&surv){if(TK>=n)break;var b=SBASE;loadStage();SBASE=b}
+        while(e<ev.length&&ev[e][0]===TK){var a=ev[e][1],ok=true;if(a===4){ok=state==="dead"&&!!cps&&!surv;if(ok)resumeCP()}else if(state!=="play")ok=false;else if(a===1){ok=!inLK(p.x);if(ok)flip()}else if(a===2)ok=useFreeze();else ok=useRush();if(!ok){bad="impossible_action";break}e++}
+        if(bad)break;
+        if(state!=="play")break;if(TK>=n)break;update(STEP);parts.length=0}
+      if(!bad&&(e<ev.length||TK!==n))bad="log_mismatch";if(!bad&&state==="play")bad="not_finished";
+      return{bad:bad,score:score(),won:state==="win",cores:cnt(),gems:bgc(),stage:surv?SS+1:0,n:TK,secret:!!sg,combo:CB}}
+    finally{pipPerks=P;RPL=false}}};
+if(window.GF_TEST)window.__GF={r3:R3,
   start:function(n){SIM=true;lv=n;build(n);reset();state="play";return END},
   geom:function(){return{end:END,st:ST,bg:BG,fl:FL,ce:CE,r:R}},
   setDaily:function(str,dd){LV[NL+1]=str;DD=dd},
