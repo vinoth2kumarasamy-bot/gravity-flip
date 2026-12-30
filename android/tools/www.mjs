@@ -4,7 +4,7 @@ import { minify } from "terser";
 const root = new URL("../../", import.meta.url), out = new URL("../app/build/www/", import.meta.url);
 let s = readFileSync(new URL("index.html", root), "utf8");
 const cut = (re, to = "") => { if (!re.test(s)) throw new Error("not found: " + re); s = s.replace(re, () => to); };
-cut(/<link rel="manifest"[^>]*>/); cut(/<link rel="icon"[^>]*>/);
+cut(/<link rel="manifest"[^>]*>/); cut(/<link rel="icon"[^>]*>/, '<link rel="icon" href="data:,">');
 cut(/<script>if\("serviceWorker"in navigator\)[^<]*<\/script>/);
 // the page inside the app may not load or contact anything
 cut(/<meta charset="utf-8">/, `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">`);

@@ -20,8 +20,8 @@ tap "Settings" && has "Difficulty" && ok "settings open" || bad "settings open";
 tap "Normal"; has "Hard" && ok "setting changes" || bad "setting changes"
 adb shell input keyevent BACK; sleep 2; has "Play" && ok "Back returns to the menu" || bad "Back returns to the menu"
 tap "Play"; sleep 1; adb shell input keyevent BACK; sleep 2; has "Resume" && ok "Back pauses the game" || bad "Back pauses the game"; shot 3-pause
-tap "Resume"; sleep 1; adb shell input tap 1100 500; shot 4-flip; adb shell input keyevent BACK; sleep 2
-adb shell input keyevent HOME; sleep 2; adb shell am start -n $A >/dev/null; sleep 4; (has "Resume" || has "Try again") && ok "returns after leaving the app" || bad "returns after leaving the app"
+tap "Resume"; sleep 1; shot 4-play
+adb shell input keyevent HOME; sleep 2; adb shell am start -n $A >/dev/null; sleep 4; has "Resume" && ok "paused and waiting after leaving the app" || bad "paused and waiting after leaving the app"
 adb shell am force-stop $P; sleep 1; adb shell am start -W -n $A >/dev/null; sleep 8; tap "Settings"; has "Hard" && ok "progress and settings kept after closing" || bad "progress and settings kept after closing"
 adb shell input keyevent BACK; sleep 2
 # the page loses its own storage: the app's second copy must bring the save back
