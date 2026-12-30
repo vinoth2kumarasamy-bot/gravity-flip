@@ -1,0 +1,13 @@
+PASS  only permission is vibration
+PASS  targets Android 16
+PASS  debugging is off
+PASS  one page inside, nothing extra
+PASS  no web address in the page
+PASS  page is locked against outside content
+PASS  no comments or source map
+PASS  no secrets found
+PASS  code names shortened
+V2 Signer: certificate SHA-256 digest: 599fd1221c47157e5ee5d5dc14c822c5024b20d5053ccbd8225c0c96363f3ad9
+PASS  aligned
+size 371947 bytes
+324738fa915312a4aca41bb6f267d3213e3acd64e855f6acec1ba6e6f3c5024e  dist/escape-zyra-test.apk

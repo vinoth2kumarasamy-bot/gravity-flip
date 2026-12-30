@@ -1,0 +1,14 @@
+Android 16, WebView Current WebView Update Service state
+PASS  installs
+Status: ok
+TotalTime: 5417
+PASS  opens with no internet
+PASS  settings open
+PASS  setting changes
+PASS  Back returns to the menu
+PASS  Back pauses the game
+PASS  paused and waiting after leaving the app
+PASS  progress and settings kept after closing
+PASS  second copy of the save works
+PASS  Back closes the app from the menu
+PASS  random touches: no crash

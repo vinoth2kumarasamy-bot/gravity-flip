@@ -1,0 +1,18 @@
+Android 10, WebView Current WebView Update Service state
+PASS  installs
+Status: ok
+TotalTime: 2239
+PASS  opens with no internet
+PASS  settings open
+PASS  setting changes
+PASS  Back returns to the menu
+PASS  Back pauses the game
+PASS  paused and waiting after leaving the app
+PASS  progress and settings kept after closing
+PASS  second copy of the save works
+PASS  Back closes the app from the menu
+PASS  random touches: no crash
+Events injected: 1500
+               TOTAL:    87079      TOTAL SWAP (KB):        0
+PASS  no crashes in the phone's log
+PASS  no errors in the game page

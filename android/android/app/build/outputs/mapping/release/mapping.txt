@@ -1,0 +1,135 @@
+# compiler: R8
+# compiler_version: 8.13.6
+# min_api: 24
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+# pg_map_id: a17adeea53b12f902fd554e00614648cd80a25479fcab289483d08f285df04aa
+# pg_map_hash: SHA-256 a17adeea53b12f902fd554e00614648cd80a25479fcab289483d08f285df04aa
+com.escapezyra.game.MainActivity -> com.escapezyra.game.MainActivity:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    android.webkit.WebView web -> a
+    int $r8$clinit -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():30:30 -> <init>
+    1:6:void fullScreen():164:164 -> a
+    7:13:void fullScreen():165:165 -> a
+    14:23:void fullScreen():166:166 -> a
+    24:26:void fullScreen():168:168 -> a
+    27:34:void fullScreen():169:169 -> a
+    35:48:void fullScreen():172:172 -> a
+    1:1:void openGame():54:54 -> b
+    2:19:void openGame():65:82 -> b
+    20:21:void openGame():84:85 -> b
+    22:27:void openGame():57:62 -> b
+    1:4:void goBack():146:146 -> onBackPressed
+    1:4:void onBackPressed():159 -> onBackPressed
+    5:8:void goBack():147:147 -> onBackPressed
+    5:8:void onBackPressed():159 -> onBackPressed
+    9:19:void goBack():150:150 -> onBackPressed
+    9:19:void onBackPressed():159 -> onBackPressed
+    1:3:void onCreate(android.os.Bundle):39:39 -> onCreate
+    4:9:void onCreate(android.os.Bundle):40:40 -> onCreate
+    10:17:void onCreate(android.os.Bundle):41:41 -> onCreate
+    18:20:void onCreate(android.os.Bundle):42:42 -> onCreate
+    21:31:void onCreate(android.os.Bundle):43:43 -> onCreate
+    32:43:void onCreate(android.os.Bundle):46:46 -> onCreate
+    44:47:void onCreate(android.os.Bundle):49:49 -> onCreate
+    1:5:void onDestroy():199:199 -> onDestroy
+    6:7:void onDestroy():201:201 -> onDestroy
+    8:16:void onDestroy():202:202 -> onDestroy
+    17:19:void onDestroy():203:203 -> onDestroy
+    20:23:void onDestroy():205:205 -> onDestroy
+    1:7:void onPause():187:187 -> onPause
+    8:11:void onPause():188:188 -> onPause
+    1:3:void onResume():193:193 -> onResume
+    4:11:void onResume():194:194 -> onResume
+    1:5:void onWindowFocusChanged(boolean):181:181 -> onWindowFocusChanged
+    6:9:void onWindowFocusChanged(boolean):182:182 -> onWindowFocusChanged
+com.escapezyra.game.MainActivity$$ExternalSyntheticApiModelOutline0 -> a:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:int MainActivity$$ExternalSyntheticApiModelOutline0.m():0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:android.view.WindowInsetsController MainActivity$$ExternalSyntheticApiModelOutline0.m(android.view.Window):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void MainActivity$$ExternalSyntheticApiModelOutline0.m(android.view.Window):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void MainActivity$$ExternalSyntheticApiModelOutline0.m(android.view.WindowInsetsController):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void MainActivity$$ExternalSyntheticApiModelOutline0.m(android.view.WindowInsetsController,int):0:0 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+com.escapezyra.game.MainActivity$$ExternalSyntheticApiModelOutline5 -> b:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:4:void MainActivity$$ExternalSyntheticApiModelOutline5.m(android.view.WindowManager$LayoutParams):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+com.escapezyra.game.MainActivity$$ExternalSyntheticApiModelOutline6 -> c:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:android.window.OnBackInvokedDispatcher MainActivity$$ExternalSyntheticApiModelOutline6.m(com.escapezyra.game.MainActivity):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void MainActivity$$ExternalSyntheticApiModelOutline6.m(android.window.OnBackInvokedDispatcher,MainActivity$$ExternalSyntheticLambda9):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/window/OnBackInvokedDispatcher;Lf;)V"}
+com.escapezyra.game.MainActivity$$ExternalSyntheticLambda10 -> d:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:4:boolean MainActivity$$ExternalSyntheticLambda10.onLongClick(android.view.View):0:0 -> onLongClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.escapezyra.game.MainActivity$$ExternalSyntheticLambda8 -> e:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.escapezyra.game.MainActivity com.escapezyra.game.MainActivity$$InternalSyntheticLambda$1$da1b395d9a07e4c801d4f4d7f780519ea6974b03270ec760d59f3cb28a8d5942$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void MainActivity$$ExternalSyntheticLambda8.<init>(com.escapezyra.game.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    10:21:void com.escapezyra.game.MainActivity.lambda$goBack$1(java.lang.String):151:151 -> onReceiveValue
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;)V"}
+com.escapezyra.game.MainActivity$$ExternalSyntheticLambda9 -> f:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.escapezyra.game.MainActivity com.escapezyra.game.MainActivity$$InternalSyntheticLambda$1$eabca22b1205e3708f79db0403ed77ce0c0c23c233c98e39381304c05f59ac0c$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void MainActivity$$ExternalSyntheticLambda9.<init>(com.escapezyra.game.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    5:8:void com.escapezyra.game.MainActivity.goBack():146:146 -> onBackInvoked
+    9:12:void com.escapezyra.game.MainActivity.goBack():147:147 -> onBackInvoked
+    13:23:void com.escapezyra.game.MainActivity.goBack():150:150 -> onBackInvoked
+com.escapezyra.game.MainActivity$Bridge -> h:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    android.content.SharedPreferences store -> a
+    com.escapezyra.game.MainActivity this$0 -> b
+    1:5:void <init>(com.escapezyra.game.MainActivity):123:123 -> <init>
+    6:15:void <init>(com.escapezyra.game.MainActivity):124:124 -> <init>
+    1:11:java.lang.String load():128:128 -> load
+    3:27:void save(java.lang.String):133:133 -> save
+    3:11:void share(java.lang.String):138:138 -> share
+    12:22:void share(java.lang.String):139:139 -> share
+com.escapezyra.game.MainActivity$Bridge$$ExternalSyntheticLambda0 -> g:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.escapezyra.game.MainActivity$Bridge com.escapezyra.game.MainActivity$Bridge$$InternalSyntheticLambda$3$f6c684fc7bba4db12f44e92efbfd1a95b3d745af2825176d486c478f88baed81$0.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lh;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String com.escapezyra.game.MainActivity$Bridge$$InternalSyntheticLambda$3$f6c684fc7bba4db12f44e92efbfd1a95b3d745af2825176d486c478f88baed81$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void MainActivity$Bridge$$ExternalSyntheticLambda0.<init>(MainActivity$Bridge,java.lang.String):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lh;Ljava/lang/String;)V"}
+    1:13:void com.escapezyra.game.MainActivity$Bridge.lambda$share$0(java.lang.String):139:139 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    14:26:void com.escapezyra.game.MainActivity$Bridge.lambda$share$0(java.lang.String):140:140 -> run
+    27:34:void com.escapezyra.game.MainActivity$Bridge.lambda$share$0(java.lang.String):139:139 -> run
+com.escapezyra.game.MainActivity$GameFiles -> i:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    com.escapezyra.game.MainActivity this$0 -> a
+    1:6:void <init>(com.escapezyra.game.MainActivity):89:89 -> <init>
+    1:6:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):112:112 -> onRenderProcessGone
+    7:15:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):113:113 -> onRenderProcessGone
+    16:19:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):114:114 -> onRenderProcessGone
+    20:21:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):115:115 -> onRenderProcessGone
+    22:26:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):116:116 -> onRenderProcessGone
+    1:2:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):92:93 -> shouldInterceptRequest
+    3:3:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):95:95 -> shouldInterceptRequest
+    4:4:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):100:100 -> shouldInterceptRequest
+    1:17:boolean shouldOverrideUrlLoading(android.webkit.WebView,android.webkit.WebResourceRequest):106:106 -> shouldOverrideUrlLoading
