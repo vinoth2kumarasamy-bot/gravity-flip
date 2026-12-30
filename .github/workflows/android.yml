@@ -49,6 +49,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          ram-size: 4096M
+          cores: 4
           disable-animations: true
           script: APK=$(find dl -name escape-zyra-test.apk) bash android/tools/phone-test.sh out
       - if: always()
