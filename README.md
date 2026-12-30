@@ -69,6 +69,12 @@ Plain HTML/CSS/JS in one file (`index.html`). Works offline, no accounts. Instal
 - Tested in desktop Chrome with software 3D: every suit used in a test picture except Crimson, all 50 levels drawn, settings and fallbacks, bot on levels 1, 17, 33, 50, pause menu 20 times. NOT tested: real phone.
 - Next (stage 2): 3D spikes, saws, pillars and gates.
 
+### v3.5.0 (branch `launch/v3.5`)
+- Android app in `android/`: offline, vibration permission only. Store text and pictures in `store/`. Start with `docs/LAUNCH_GUIDE.md`.
+- Damaged saves no longer stop the game. Very slow phones leave 3D quickly. Menus fit small phones and old Android web components.
+- Back button, About & privacy, Erase progress, new icon, calmer effects when the phone asks for less motion.
+- "Wager" is now "Bonus goal": the same rules, clearer wording.
+
 ### v3.3.2
 - Less heat and battery use: about 60 pictures a second in play on 120 Hz phones, 30 in menus, 10 when paused. 3D picture is 36% smaller on High. Physics speed is unchanged.
 - The installed game now opens and plays without internet, after it has been opened once with internet.
