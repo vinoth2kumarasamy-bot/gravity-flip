@@ -11,8 +11,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:#fff;f
 /* phone held upright (or rotation locked): the whole game is turned sideways, so it can always be played */
 :root.side{--vh:1vw;--vw:1vh}
 .side body{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--panel);padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(6px + env(safe-area-inset-left,0px));box-sizing:border-box}
+#c{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
+.scr{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--panel);padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(6px + env(safe-area-inset-left,0px));box-sizing:border-box}
 .scr.on{display:flex}
 #menu{background:radial-gradient(ellipse at 50% 35%,rgba(255,120,50,.12),rgba(26,8,20,.62) 72%)}
 h1{margin:0;font-size:min(calc(var(--vw)*11),calc(var(--vh)*12),58px);line-height:1;font-weight:900;letter-spacing:.05em;background:linear-gradient(90deg,#ffe27a,#ff8a3d 55%,#ff3b3b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,10,10,.7)) drop-shadow(0 0 14px rgba(255,110,50,.55))}
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #ab button{position:relative;width:54px;height:54px;border-radius:50%;border:2px solid #7dffd2;color:#fff;font:900 20px sans-serif;background:linear-gradient(to top,rgba(125,255,210,.55) var(--f,0%),rgba(0,0,0,.45) var(--f,0%));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;touch-action:none}
 #ab button small{font-size:8px;letter-spacing:.5px;margin-top:-2px}#ab button.rdy{box-shadow:0 0 16px #7dffd2;animation:pl .8s infinite alternate}#bR{border-color:#ffd34d}#bR.rdy{box-shadow:0 0 16px #ffd34d}@keyframes pl{to{transform:scale(1.1)}}
 #pbi{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dffd2,#ffd34d,#ff6a3d);box-shadow:0 0 10px #ffb347}
-#rot{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#1a0a14;z-index:9;text-align:center;font-size:20px;font-weight:900}
+#rot{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#1a0a14;z-index:9;text-align:center;font-size:20px;font-weight:900}
 #rot.on{display:flex}
 #rot i{font-style:normal;font-size:56px}
 .cell .tn{display:block;height:min(calc(var(--vh)*10),40px);border-radius:7px;background-size:cover;background-position:center;margin-bottom:3px;image-rendering:pixelated}
@@ -61,6 +61,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes pop{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 #win h2{animation:pop .6s both}
 #dbadge{color:#ff8a8a}
+/* phones whose Android web component is from before 2021 do not know "gap" and "min()": simple sizes instead */
+@supports not (inset:0){
+.scr>*{margin:4px 0!important}.row>*{margin:4px}#ab button{margin-right:10px}
+.scr h1{font-size:38px}.scr h2{font-size:26px}.btn{font-size:17px;padding:9px 20px}.btn.sm{font-size:13px;padding:7px 13px}.scr p{font-size:14px}.scr .sub{font-size:13px}
+.sw{width:26px;height:26px}#ast{width:52px;height:52px}#beacon{width:260px}#sVo{width:220px}#hud{font-size:16px}#lvl{font-size:13px}.cell .tn{height:34px}.cell em{font-size:11px}#sNote{font-size:12px}.cell{margin:3px}}
 </style>
 </head>
 <body>
